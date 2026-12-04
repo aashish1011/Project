@@ -148,6 +148,18 @@ def redis_room_key(code: str) -> str:
     return "build-win:room:" + code
 
 
+def restore_snapshot_arrays(snapshot: dict) -> dict:
+    """Redis Lua's cjson turns empty arrays into objects when it rewrites a room."""
+    for owner in snapshot.get("owners", {}).values():
+        if owner.get("roster") == {}:
+            owner["roster"] = []
+    bracket = snapshot.get("bracket") or {}
+    for round_name in ("qf", "sf"):
+        if bracket.get(round_name) == {}:
+            bracket[round_name] = []
+    return snapshot
+
+
 def redis_command(command: list) -> object | None:
     if redis_client is not None:
         try:
@@ -188,7 +200,9 @@ def get_room_record(code: str) -> dict | None:
         if not result:
             return None
         try:
-            return json.loads(result)
+            room = json.loads(result)
+            room["snapshot"] = restore_snapshot_arrays(room["snapshot"])
+            return room
         except (TypeError, ValueError):
             return None
     with room_store_lock:
@@ -276,7 +290,9 @@ def claim_room_member(code: str) -> tuple[int, dict | None]:
         if result == "FULL":
             return 409, None
         try:
-            return 200, json.loads(result)
+            claimed = json.loads(result)
+            claimed["snapshot"] = restore_snapshot_arrays(claimed["snapshot"])
+            return 200, claimed
         except (TypeError, ValueError) as exc:
             raise RuntimeError("Room storage returned an invalid response") from exc
     with room_store_lock:
