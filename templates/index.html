@@ -391,7 +391,7 @@
       <div class="panel p-4 flex flex-wrap items-center justify-between gap-3">
         <div>
           <h2 class="text-base font-bold text-white">Build Your 11</h2>
-          <p class="text-xs text-gray-400">Your auction is complete. Drag a player onto the pitch, or select a player and click a slot. Ratings are adjusted for the position, like EA FC.</p>
+          <p class="text-xs text-gray-400">Choose a formation, tap a position to pick a player, or drag players onto the pitch. Edit the shape to make it your own.</p>
         </div>
         <div class="flex flex-wrap items-center gap-2">
             <button onclick="switchView('tournament')" class="px-4 py-2 bg-[#d97706] hover:bg-[#b45309] text-black text-xs font-extrabold rounded">
@@ -420,15 +420,16 @@
             </div>
           </div>
 
-          <div class="flex items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
             <label for="formation-select" class="text-xs font-bold uppercase tracking-wider text-gray-300">Formation</label>
-            <select id="formation-select" onchange="changeFormation(this.value)" class="px-3 py-2 bg-[#0b0d10] border border-[#2e3646] rounded text-xs text-white">
-              <option value="4-3-3">4-3-3 Attack</option>
-              <option value="4-4-2">4-4-2 Classic</option>
-              <option value="3-5-2">3-5-2 Midfield</option>
-              <option value="4-2-3-1">4-2-3-1 Control</option>
-            </select>
+            <div class="flex flex-wrap items-center gap-2">
+              <select id="formation-select" onchange="changeFormation(this.value)" class="px-3 py-2 bg-[#0b0d10] border border-[#2e3646] rounded text-xs text-white"></select>
+              <button id="squad-edit-formation" type="button" onclick="toggleSquadFormationEdit()" class="px-3 py-2 bg-[#171b22] border border-[#2e3646] rounded text-xs font-bold text-white">Edit formation</button>
+              <button id="squad-reset-formation" type="button" onclick="resetSquadFormation()" class="hidden px-3 py-2 bg-[#171b22] border border-[#2e3646] rounded text-xs font-bold text-gray-300">Reset positions</button>
+            </div>
           </div>
+
+          <p id="squad-edit-hint" class="hidden text-xs text-[#d0b986]">Drag a marker to move it. Use its position menu to change its role.</p>
 
           <div id="active-squad-pitch" class="pitch-grid relative min-h-[540px] overflow-hidden p-3">
             <!-- Formation slots populated dynamically -->
@@ -443,6 +444,14 @@
         </div>
       </div>
     </section>
+
+    <aside id="squad-picker-panel" class="hidden fixed inset-0 z-[60] bg-black/80 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-label="Choose player">
+      <div class="panel w-full max-w-md p-4 space-y-3">
+        <div class="flex items-center justify-between gap-3"><div><div class="eyebrow">Playing XI</div><h3 id="squad-picker-title" class="text-base font-bold text-white">Choose player</h3></div><button type="button" onclick="closeSquadPicker()" class="px-3 py-1.5 border border-[#3b382f] rounded text-xs text-white">Close</button></div>
+        <input id="squad-picker-search" type="search" oninput="renderSquadPicker()" placeholder="Search your signed players" class="w-full px-3 py-2 bg-[#0b0d10] border border-[#2e3646] rounded text-sm text-white" />
+        <div id="squad-picker-list" class="lineup-picker-scroll space-y-2"></div>
+      </div>
+    </aside>
 
     <!-- ========================================== -->
     <!-- VIEW 4: KNOCKOUT TOURNAMENT PREDICTOR      -->

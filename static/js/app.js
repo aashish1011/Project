@@ -1820,6 +1820,8 @@
     // ============================================================================
     function selectSquadOwnerTab(ownerId) {
       state.selectedSquadOwner = ownerId;
+      squadFormationEditing = false;
+      closeSquadPicker();
       renderSquadsView();
     }
 
@@ -1854,6 +1856,42 @@
         { id: 'lcdm', label: 'CDM', x: 38, y: 53 }, { id: 'rcdm', label: 'CDM', x: 62, y: 53 },
         { id: 'lam', label: 'CAM', x: 22, y: 30 }, { id: 'cam', label: 'CAM', x: 50, y: 27 }, { id: 'ram', label: 'CAM', x: 78, y: 30 },
         { id: 'st', label: 'ST', x: 50, y: 12 }
+      ],
+      '4-3-3 Holding': [
+        { id: 'gk', label: 'GK', x: 50, y: 91 },
+        { id: 'lb', label: 'LB', x: 15, y: 70 }, { id: 'lcb', label: 'CB', x: 38, y: 72 }, { id: 'rcb', label: 'CB', x: 62, y: 72 }, { id: 'rb', label: 'RB', x: 85, y: 70 },
+        { id: 'cdm', label: 'CDM', x: 50, y: 56 }, { id: 'lcm', label: 'CM', x: 30, y: 43 }, { id: 'rcm', label: 'CM', x: 70, y: 43 },
+        { id: 'lw', label: 'LW', x: 18, y: 20 }, { id: 'st', label: 'ST', x: 50, y: 13 }, { id: 'rw', label: 'RW', x: 82, y: 20 }
+      ],
+      '4-1-4-1': [
+        { id: 'gk', label: 'GK', x: 50, y: 91 },
+        { id: 'lb', label: 'LB', x: 15, y: 70 }, { id: 'lcb', label: 'CB', x: 38, y: 72 }, { id: 'rcb', label: 'CB', x: 62, y: 72 }, { id: 'rb', label: 'RB', x: 85, y: 70 },
+        { id: 'cdm', label: 'CDM', x: 50, y: 57 }, { id: 'lm', label: 'LM', x: 15, y: 40 }, { id: 'lcm', label: 'CM', x: 38, y: 41 }, { id: 'rcm', label: 'CM', x: 62, y: 41 }, { id: 'rm', label: 'RM', x: 85, y: 40 },
+        { id: 'st', label: 'ST', x: 50, y: 15 }
+      ],
+      '4-1-2-1-2': [
+        { id: 'gk', label: 'GK', x: 50, y: 91 },
+        { id: 'lb', label: 'LB', x: 15, y: 70 }, { id: 'lcb', label: 'CB', x: 38, y: 72 }, { id: 'rcb', label: 'CB', x: 62, y: 72 }, { id: 'rb', label: 'RB', x: 85, y: 70 },
+        { id: 'cdm', label: 'CDM', x: 50, y: 58 }, { id: 'lcm', label: 'CM', x: 28, y: 45 }, { id: 'rcm', label: 'CM', x: 72, y: 45 }, { id: 'cam', label: 'CAM', x: 50, y: 32 },
+        { id: 'lst', label: 'ST', x: 36, y: 15 }, { id: 'rst', label: 'ST', x: 64, y: 15 }
+      ],
+      '3-4-3': [
+        { id: 'gk', label: 'GK', x: 50, y: 91 },
+        { id: 'lcb', label: 'CB', x: 25, y: 72 }, { id: 'cb', label: 'CB', x: 50, y: 75 }, { id: 'rcb', label: 'CB', x: 75, y: 72 },
+        { id: 'lm', label: 'LM', x: 13, y: 48 }, { id: 'lcm', label: 'CM', x: 38, y: 50 }, { id: 'rcm', label: 'CM', x: 62, y: 50 }, { id: 'rm', label: 'RM', x: 87, y: 48 },
+        { id: 'lw', label: 'LW', x: 18, y: 20 }, { id: 'st', label: 'ST', x: 50, y: 14 }, { id: 'rw', label: 'RW', x: 82, y: 20 }
+      ],
+      '5-3-2': [
+        { id: 'gk', label: 'GK', x: 50, y: 91 },
+        { id: 'lwb', label: 'LB', x: 10, y: 66 }, { id: 'lcb', label: 'CB', x: 30, y: 73 }, { id: 'cb', label: 'CB', x: 50, y: 75 }, { id: 'rcb', label: 'CB', x: 70, y: 73 }, { id: 'rwb', label: 'RB', x: 90, y: 66 },
+        { id: 'lcm', label: 'CM', x: 27, y: 46 }, { id: 'cm', label: 'CM', x: 50, y: 48 }, { id: 'rcm', label: 'CM', x: 73, y: 46 },
+        { id: 'lst', label: 'ST', x: 37, y: 17 }, { id: 'rst', label: 'ST', x: 63, y: 17 }
+      ],
+      '5-4-1': [
+        { id: 'gk', label: 'GK', x: 50, y: 91 },
+        { id: 'lwb', label: 'LB', x: 10, y: 66 }, { id: 'lcb', label: 'CB', x: 30, y: 73 }, { id: 'cb', label: 'CB', x: 50, y: 75 }, { id: 'rcb', label: 'CB', x: 70, y: 73 }, { id: 'rwb', label: 'RB', x: 90, y: 66 },
+        { id: 'lm', label: 'LM', x: 14, y: 43 }, { id: 'lcm', label: 'CM', x: 38, y: 48 }, { id: 'rcm', label: 'CM', x: 62, y: 48 }, { id: 'rm', label: 'RM', x: 86, y: 43 },
+        { id: 'st', label: 'ST', x: 50, y: 15 }
       ]
     };
 
@@ -2275,7 +2313,7 @@
     }
 
     function getFormationSlots(owner) {
-      return FORMATIONS[owner.formation || '4-3-3'];
+      return owner.formationSlots?.length === 11 ? owner.formationSlots : FORMATIONS[owner.formation || '4-3-3'];
     }
 
     // FIFA/EA FC style position penalty. The database OVR is the player's
@@ -2310,18 +2348,30 @@
       return getPositionAdjustedRating(player, slot?.label || player.pos);
     }
 
+    function assignXIToSlots(owner, players) {
+      const available = [...players];
+      const lineup = {};
+      const slots = [...getFormationSlots(owner)].sort((a, b) =>
+        (a.label === 'GK' ? -1 : b.label === 'GK' ? 1 : 0) || b.y - a.y
+      );
+      for (const slot of slots) {
+        if (!available.length) break;
+        available.sort((a, b) => getPositionAdjustedRating(b, slot.label) - getPositionAdjustedRating(a, slot.label));
+        lineup[slot.id] = available.shift().id;
+      }
+      return lineup;
+    }
+
     function ensureLineup(owner) {
       if (!owner.lineup) owner.lineup = {};
-      if (!owner.formation) owner.formation = '4-3-3';
+      if (!FORMATIONS[owner.formation]) owner.formation = '4-3-3';
+      if (!Array.isArray(owner.formationSlots) || owner.formationSlots.length !== 11) owner.formationSlots = cloneLineupSlots(owner.formation);
       const rosterIds = new Set(owner.roster.map(p => p.id));
       Object.keys(owner.lineup).forEach(slot => {
         if (!rosterIds.has(owner.lineup[slot])) delete owner.lineup[slot];
       });
       if (Object.keys(owner.lineup).length === 0) {
-        owner.roster.filter(p => p.inXI).slice(0, 11).forEach((p, i) => {
-          const slot = getFormationSlots(owner)[i];
-          if (slot) owner.lineup[slot.id] = p.id;
-        });
+        owner.lineup = assignXIToSlots(owner, owner.roster.filter(p => p.inXI).slice(0, 11));
       }
     }
 
@@ -2339,15 +2389,130 @@
         return;
       }
       ensureLineup(owner);
+      const oldSlots = getFormationSlots(owner);
+      const placed = oldSlots.filter(slot => owner.lineup[slot.id]).map(slot => ({ slot, playerId: owner.lineup[slot.id] }));
+      const nextSlots = cloneLineupSlots(formation);
+      const nextLineup = {};
+      // Keep matching roles first, then put remaining players in the closest open role.
+      placed.sort((a, b) => (a.slot.label === 'GK' ? -1 : b.slot.label === 'GK' ? 1 : 0));
+      for (const { slot, playerId } of placed) {
+        const player = owner.roster.find(item => item.id === playerId);
+        const open = nextSlots.filter(item => !nextLineup[item.id]);
+        const target = open.sort((a, b) =>
+          (getPositionAdjustedRating(player, b.label) - getPositionAdjustedRating(player, a.label)) ||
+          (Math.hypot(a.x - slot.x, a.y - slot.y) - Math.hypot(b.x - slot.x, b.y - slot.y))
+        )[0];
+        if (target) nextLineup[target.id] = playerId;
+      }
       owner.formation = formation;
-      const validSlots = new Set(FORMATIONS[formation].map(slot => slot.id));
-      const currentPlayers = Object.values(owner.lineup);
-      owner.lineup = {};
-      currentPlayers.slice(0, 11).forEach((playerId, i) => {
-        const slot = FORMATIONS[formation][i];
-        if (slot && validSlots.has(slot.id)) owner.lineup[slot.id] = playerId;
-      });
+      owner.formationSlots = nextSlots;
+      owner.lineup = nextLineup;
       syncLineupXI(owner);
+      broadcastRoomState();
+      renderSquadsView();
+    }
+
+    let squadFormationEditing = false;
+    let squadPickerSlotId = null;
+    let squadSlotPointer = null;
+
+    function toggleSquadFormationEdit() {
+      const owner = state.owners[state.selectedSquadOwner];
+      if (!owner || Number(state.localOwnerId) !== Number(owner.id)) return;
+      squadFormationEditing = !squadFormationEditing;
+      state.pendingLineupPlayer = null;
+      renderSquadsView();
+    }
+
+    function resetSquadFormation() {
+      const owner = state.owners[state.selectedSquadOwner];
+      if (!owner || Number(state.localOwnerId) !== Number(owner.id)) return;
+      owner.formationSlots = cloneLineupSlots(owner.formation);
+      broadcastRoomState();
+      renderSquadsView();
+    }
+
+    function updateSquadSlotRole(slotId, role) {
+      const owner = state.owners[state.selectedSquadOwner];
+      if (!squadFormationEditing || !owner || Number(state.localOwnerId) !== Number(owner.id) || !LINEUP_POSITION_OPTIONS.includes(role)) return;
+      const slot = getFormationSlots(owner).find(item => item.id === slotId);
+      if (!slot) return;
+      slot.label = role;
+      broadcastRoomState();
+      renderSquadsView();
+    }
+
+    function startSquadSlotMove(event, slotId) {
+      if (!squadFormationEditing || event.target.closest('select')) return;
+      const owner = state.owners[state.selectedSquadOwner];
+      if (!owner || Number(state.localOwnerId) !== Number(owner.id)) return;
+      squadSlotPointer = { slotId, pointerId: event.pointerId, moved: false };
+      event.currentTarget.setPointerCapture(event.pointerId);
+      event.preventDefault();
+    }
+
+    function moveSquadSlot(event) {
+      if (!squadSlotPointer || squadSlotPointer.pointerId !== event.pointerId) return;
+      const owner = state.owners[state.selectedSquadOwner];
+      const slot = getFormationSlots(owner).find(item => item.id === squadSlotPointer.slotId);
+      const rect = document.getElementById('active-squad-pitch').getBoundingClientRect();
+      if (!slot) return;
+      slot.x = Math.max(10, Math.min(90, ((event.clientX - rect.left) / rect.width) * 100));
+      slot.y = Math.max(9, Math.min(91, ((event.clientY - rect.top) / rect.height) * 100));
+      event.currentTarget.style.left = `${slot.x}%`;
+      event.currentTarget.style.top = `${slot.y}%`;
+      squadSlotPointer.moved = true;
+    }
+
+    function endSquadSlotMove(event) {
+      if (!squadSlotPointer || squadSlotPointer.pointerId !== event.pointerId) return;
+      if (squadSlotPointer.moved) broadcastRoomState();
+      squadSlotPointer = null;
+    }
+
+    function openSquadPicker(slotId) {
+      const owner = state.owners[state.selectedSquadOwner];
+      if (!owner || Number(state.localOwnerId) !== Number(owner.id) || squadFormationEditing) return;
+      if (state.pendingLineupPlayer?.ownerId === owner.id) {
+        placeSquadPlayer(owner.id, slotId, state.pendingLineupPlayer.playerId);
+        return;
+      }
+      squadPickerSlotId = slotId;
+      document.getElementById('squad-picker-search').value = '';
+      document.getElementById('squad-picker-panel').classList.remove('hidden');
+      renderSquadPicker();
+    }
+
+    function closeSquadPicker() {
+      squadPickerSlotId = null;
+      document.getElementById('squad-picker-panel').classList.add('hidden');
+    }
+
+    function renderSquadPicker() {
+      const owner = state.owners[state.selectedSquadOwner];
+      if (!owner || !squadPickerSlotId) return;
+      const slot = getFormationSlots(owner).find(item => item.id === squadPickerSlotId);
+      if (!slot) return;
+      const search = document.getElementById('squad-picker-search').value.trim().toLowerCase();
+      document.getElementById('squad-picker-title').textContent = `Choose ${slot.label}`;
+      const players = owner.roster.filter(p => `${p.name} ${p.club} ${p.pos}`.toLowerCase().includes(search));
+      players.sort((a, b) => getPositionAdjustedRating(b, slot.label) - getPositionAdjustedRating(a, slot.label));
+      document.getElementById('squad-picker-list').innerHTML = `${owner.lineup[slot.id] ? `<button type="button" onclick="clearSquadSlot('${slot.id}')" class="w-full p-2 rounded border border-[#3b382f] text-left text-xs text-[#f0eadf]">Remove current player</button>` : ''}${players.map(p => `<button type="button" onclick="chooseSquadPlayer(${p.id})" class="w-full flex justify-between items-center gap-3 p-2 rounded border border-[#3b382f] bg-[#12151b] text-left text-xs text-white"><span>${p.name} <span class="text-gray-400">${p.pos} · ${p.club}</span></span><span class="font-mono-num text-[#d0b986]">${getPositionAdjustedRating(p, slot.label)}</span></button>`).join('') || '<p class="text-xs text-gray-400 p-3">No signed players match.</p>'}`;
+    }
+
+    function chooseSquadPlayer(playerId) {
+      const owner = state.owners[state.selectedSquadOwner];
+      if (!owner || !squadPickerSlotId) return;
+      placeSquadPlayer(owner.id, squadPickerSlotId, Number(playerId));
+      closeSquadPicker();
+    }
+
+    function clearSquadSlot(slotId) {
+      const owner = state.owners[state.selectedSquadOwner];
+      if (!owner || Number(state.localOwnerId) !== Number(owner.id)) return;
+      delete owner.lineup[slotId];
+      syncLineupXI(owner);
+      closeSquadPicker();
       broadcastRoomState();
       renderSquadsView();
     }
@@ -2382,16 +2547,20 @@
         notify('Choose a player from this owner’s roster.');
         return;
       }
+      placeSquadPlayer(ownerId, slotId, Number(payload.playerId));
+    }
+
+    function placeSquadPlayer(ownerId, slotId, playerId) {
       const owner = state.owners[ownerId];
-      if (!owner || !owner.roster.some(p => p.id === Number(payload.playerId))) return;
+      if (!owner || Number(state.localOwnerId) !== Number(owner.id) || !owner.roster.some(p => p.id === playerId)) return;
       ensureLineup(owner);
-      const previousSlot = Object.keys(owner.lineup).find(key => owner.lineup[key] === Number(payload.playerId));
+      const previousSlot = Object.keys(owner.lineup).find(key => owner.lineup[key] === playerId);
       const displaced = owner.lineup[slotId];
       if (previousSlot && previousSlot !== slotId) {
-        if (displaced && displaced !== Number(payload.playerId)) owner.lineup[previousSlot] = displaced;
+        if (displaced && displaced !== playerId) owner.lineup[previousSlot] = displaced;
         else delete owner.lineup[previousSlot];
       }
-      owner.lineup[slotId] = Number(payload.playerId);
+      owner.lineup[slotId] = playerId;
       state.pendingLineupPlayer = null;
       syncLineupXI(owner);
       broadcastRoomState();
@@ -2417,7 +2586,9 @@
         if (chosen.size >= 11) break;
         chosen.add(p.id);
       }
-      o.roster.forEach(p => p.inXI = chosen.has(p.id));
+      ensureLineup(o);
+      o.lineup = assignXIToSlots(o, o.roster.filter(p => chosen.has(p.id)));
+      syncLineupXI(o);
       broadcastRoomState();
       renderSquadsView();
     }
@@ -2460,11 +2631,16 @@
       document.getElementById('active-squad-meta').textContent = `Budget Left: EUR ${owner.budget.toFixed(1)}M | Avg XI Adjusted Rating: ${avgOvr}`;
       document.getElementById('active-squad-counts').textContent = `Squad: ${owner.roster.length}/16 | XI: ${xi.length}/11`;
       const formationSelect = document.getElementById('formation-select');
+      formationSelect.innerHTML = Object.keys(FORMATIONS).map(name => `<option value="${name}">${name}</option>`).join('');
       formationSelect.value = owner.formation || '4-3-3';
       formationSelect.disabled = !canEdit;
+      document.getElementById('squad-edit-formation').classList.toggle('hidden', !canEdit);
+      document.getElementById('squad-edit-formation').textContent = squadFormationEditing ? 'Done editing' : 'Edit formation';
+      document.getElementById('squad-reset-formation').classList.toggle('hidden', !canEdit || !squadFormationEditing);
+      document.getElementById('squad-edit-hint').classList.toggle('hidden', !squadFormationEditing);
 
       const pitchEl = document.getElementById('active-squad-pitch');
-      pitchEl.innerHTML = `<div class="absolute inset-x-1/4 top-1/2 border-t border-white/20"></div>` + getFormationSlots(owner).map(slot => {
+      pitchEl.innerHTML = `<div class="absolute inset-x-[18px] top-1/2 border-t-2 border-white/25 pointer-events-none"></div><div class="absolute left-1/2 top-1/2 w-24 h-24 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white/25 pointer-events-none"></div>` + getFormationSlots(owner).map(slot => {
         const playerId = owner.lineup[slot.id];
         const p = owner.roster.find(x => x.id === playerId);
         if (p && !realPhotoCache[p.id]) {
@@ -2473,8 +2649,8 @@
             if (el) el.src = url;
           });
         }
-        return `<div class="lineup-slot ${p ? 'filled' : ''}" style="left:${slot.x}%;top:${slot.y}%" ${canEdit ? `ondragover="event.preventDefault(); event.dataTransfer.dropEffect='move'" ondrop="dropPlayerOnSlot(event, ${owner.id}, '${slot.id}')" onclick="dropPlayerOnSlot(event, ${owner.id}, '${slot.id}')"` : ''}>
-          ${p ? `<div class="flex flex-col items-center gap-0.5"><img id="lineup-player-img-${owner.id}-${slot.id}" src="${realPhotoCache[p.id] || getFallbackDataUri(p)}" alt="${p.name}" class="lineup-slot-photo" onerror="this.src='${getFallbackDataUri(p)}'" /><div class="font-mono-num text-[10px] font-extrabold text-[#f59e0b]" title="Natural ${p.ovr} · ${slot.label} adjusted rating">${getLineupRating(owner, p)} · ${p.pos}</div><div class="text-[11px] font-bold text-white truncate max-w-[82px]">${p.name.split(' ').pop()}</div></div>` : `<div class="text-[10px] font-bold text-gray-300">${slot.label}<br><span class="font-normal text-gray-500">Drop player</span></div>`}
+        return `<div class="lineup-slot ${p ? 'filled' : ''} ${squadFormationEditing && canEdit ? 'editing' : ''}" style="left:${slot.x}%;top:${slot.y}%" ${canEdit ? squadFormationEditing ? `onpointerdown="startSquadSlotMove(event, '${slot.id}')" onpointermove="moveSquadSlot(event)" onpointerup="endSquadSlotMove(event)" onpointercancel="endSquadSlotMove(event)"` : `role="button" tabindex="0" aria-label="Choose ${slot.label} player" ondragover="event.preventDefault(); event.dataTransfer.dropEffect='move'" ondrop="dropPlayerOnSlot(event, ${owner.id}, '${slot.id}')" onclick="openSquadPicker('${slot.id}')" onkeydown="if(event.key==='Enter'||event.key===' ') openSquadPicker('${slot.id}')"` : ''}>
+          ${squadFormationEditing && canEdit ? `<div class="text-xs font-bold text-white">${p ? p.name.split(' ').pop() : slot.label}</div><select aria-label="Position for ${slot.id}" onchange="updateSquadSlotRole('${slot.id}', this.value)" class="squad-role-select">${LINEUP_POSITION_OPTIONS.map(role => `<option value="${role}" ${role === slot.label ? 'selected' : ''}>${role}</option>`).join('')}</select>` : p ? `<div class="flex flex-col items-center gap-0.5"><img id="lineup-player-img-${owner.id}-${slot.id}" src="${realPhotoCache[p.id] || getFallbackDataUri(p)}" alt="${p.name}" class="lineup-slot-photo" onerror="this.src='${getFallbackDataUri(p)}'" /><div class="font-mono-num text-[10px] font-extrabold text-[#f59e0b]" title="Natural ${p.ovr} · ${slot.label} adjusted rating">${getLineupRating(owner, p)} · ${slot.label}</div><div class="text-[11px] font-bold text-white truncate max-w-[82px]">${p.name.split(' ').pop()}</div></div>` : `<div class="text-[10px] font-bold text-gray-300"><span class="text-lg leading-none">+</span><br>${slot.label}</div>`}
         </div>`;
       }).join('');
 
