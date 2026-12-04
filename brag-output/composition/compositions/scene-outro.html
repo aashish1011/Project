@@ -1,0 +1,201 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      font-family: var(--font-display, "Inter", sans-serif);
+      color: var(--color-ink, #f0eadf);
+    }
+    .mono {
+      font-family: "JetBrains Mono", monospace;
+      font-variant-numeric: tabular-nums;
+    }
+    .scene-shell {
+      position: absolute;
+      left: 112px;
+      top: 66px;
+      width: 1696px;
+      height: 948px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .top-nav {
+      width: 100%;
+      height: 76px;
+      background: #161922;
+      border: 2px solid #2e3646;
+      border-radius: 14px;
+      padding: 0 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand-cluster {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .brand-mark {
+      background: #2b2923;
+      border: 1px solid #6e6657;
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 18px;
+      letter-spacing: 0.04em;
+      padding: 10px 18px;
+      border-radius: 10px;
+    }
+    .brand-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: 0.02em;
+    }
+    .room-badge {
+      background: #182a45;
+      border: 1px solid #4a72a8;
+      color: #b8d4ff;
+      font-size: 15px;
+      font-weight: 800;
+      padding: 6px 14px;
+      border-radius: 8px;
+    }
+    .nav-pills {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #0b0d10;
+      border: 1px solid #2e3646;
+      padding: 6px;
+      border-radius: 10px;
+    }
+    .nav-pill {
+      padding: 8px 16px;
+      border-radius: 7px;
+      font-size: 14px;
+      font-weight: 700;
+      color: #d6d0c5;
+    }
+    .nav-pill.active {
+      background: #d0b986;
+      color: #14110b;
+      font-weight: 800;
+    }
+    .panel {
+      background: #1b1a17;
+      border: 2px solid #3b382f;
+      border-radius: 18px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+    .eyebrow {
+      color: #d0b986;
+      letter-spacing: 0.16em;
+      font-size: 20px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+    .outro-card {
+      width: 100%;
+      height: 848px;
+      padding: 72px 84px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: flex-start;
+      background: radial-gradient(circle at 75% 50%, rgba(208, 185, 134, 0.2), rgba(27, 26, 23, 0.98) 65%);
+    }
+    .outro-headline {
+      font-size: 88px;
+      font-weight: 900;
+      line-height: 1.04;
+      letter-spacing: -0.03em;
+      color: #ffffff;
+      max-width: 1320px;
+    }
+    .hero-subcopy {
+      font-size: 28px;
+      font-weight: 500;
+      color: #e5dfd3;
+      max-width: 1060px;
+      line-height: 1.4;
+    }
+    .outro-footer-bar {
+      width: 100%;
+      padding-top: 32px;
+      border-top: 2px solid #4a463b;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .outro-specs {
+      display: flex;
+      gap: 32px;
+      font-size: 22px;
+      font-weight: 800;
+      color: #d0b986;
+    }
+    .outro-cta {
+      background: #d0b986;
+      color: #141008;
+      font-size: 24px;
+      font-weight: 900;
+      padding: 20px 38px;
+      border-radius: 12px;
+    }
+  </style>
+  <div id="root" data-composition-id="scene-outro" data-width="1920" data-height="1080">
+    <div id="outro-shell" class="scene-shell">
+      <header class="top-nav">
+        <div class="brand-cluster">
+          <div class="brand-mark">BUILD &amp; WIN</div>
+          <div class="brand-title">PRIVATE FOOTBALL ROOMS</div>
+          <div class="room-badge mono">2 OR 4 PLAYERS · LIVE DRAFT</div>
+        </div>
+        <div class="nav-pills">
+          <div class="nav-pill active">Create a room</div>
+          <div class="nav-pill">Join with room ID</div>
+        </div>
+      </header>
+
+      <div id="outro-card-box" class="panel outro-card">
+        <div>
+          <div class="eyebrow">
+            Three clear steps. One champion.
+          </div>
+          <h2 class="outro-headline" style="margin-top: 20px;">
+            Build your team. Win the room.
+          </h2>
+          <p class="hero-subcopy" style="margin-top: 24px;">
+            Private football rooms for competitive friends.
+          </p>
+        </div>
+
+        <div class="outro-footer-bar">
+          <div class="outro-specs mono">
+            <span>99 ELITE PLAYERS</span>
+            <span>·</span>
+            <span>€300M BUDGET</span>
+            <span>·</span>
+            <span>10S BID TIMER</span>
+            <span>·</span>
+            <span>11+5 SQUADS</span>
+          </div>
+          <div class="outro-cta">Create a room →</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // beat-locked: 17.02s global (0.02s local) strong cue (1.00 intensity)
+    tl.fromTo(
+      "#outro-shell",
+      { opacity: 0, scale: 0.96 },
+      { opacity: 1, scale: 1, duration: 0.35, ease: "expo.out" },
+      0.0
+    );
+    window.__timelines = window.__timelines || {};
+    window.__timelines["scene-outro"] = tl;
+  </script>
+</template>

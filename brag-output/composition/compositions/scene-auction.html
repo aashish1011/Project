@@ -1,0 +1,647 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      font-family: var(--font-display, "Inter", sans-serif);
+      color: var(--color-ink, #f0eadf);
+    }
+    .mono {
+      font-family: "JetBrains Mono", monospace;
+      font-variant-numeric: tabular-nums;
+    }
+    .scene-shell {
+      position: absolute;
+      left: 112px;
+      top: 66px;
+      width: 1696px;
+      height: 948px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .top-nav {
+      width: 100%;
+      height: 76px;
+      background: #161922;
+      border: 2px solid #2e3646;
+      border-radius: 14px;
+      padding: 0 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand-cluster {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .brand-mark {
+      background: #2b2923;
+      border: 1px solid #6e6657;
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 18px;
+      letter-spacing: 0.04em;
+      padding: 10px 18px;
+      border-radius: 10px;
+    }
+    .brand-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: 0.02em;
+    }
+    .room-badge {
+      background: #182a45;
+      border: 1px solid #4a72a8;
+      color: #b8d4ff;
+      font-size: 15px;
+      font-weight: 800;
+      padding: 6px 14px;
+      border-radius: 8px;
+    }
+    .nav-pills {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #0b0d10;
+      border: 1px solid #2e3646;
+      padding: 6px;
+      border-radius: 10px;
+    }
+    .nav-pill {
+      padding: 8px 16px;
+      border-radius: 7px;
+      font-size: 14px;
+      font-weight: 700;
+      color: #d6d0c5;
+    }
+    .nav-pill.active {
+      background: #d0b986;
+      color: #14110b;
+      font-weight: 800;
+    }
+    .panel {
+      background: #1b1a17;
+      border: 2px solid #3b382f;
+      border-radius: 18px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+    .eyebrow {
+      color: #d0b986;
+      letter-spacing: 0.16em;
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+    .auction-layout {
+      width: 100%;
+      height: 848px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .countdown-bar {
+      width: 100%;
+      height: 128px;
+      padding: 0 34px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .bid-readout {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+    .state-pill {
+      background: #271f10;
+      border: 2px solid #f59e0b;
+      color: #fde68a;
+      font-size: 15px;
+      font-weight: 800;
+      padding: 10px 18px;
+      border-radius: 8px;
+      letter-spacing: 0.08em;
+    }
+    .bid-amount-big {
+      font-size: 46px;
+      font-weight: 800;
+      color: #fbbf24;
+    }
+    .bid-leader-name {
+      font-size: 20px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-left: 14px;
+    }
+    .timer-cluster {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+    .timer-box {
+      width: 96px;
+      height: 82px;
+      background: #0b0d10;
+      border: 3px solid #f59e0b;
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .timer-digits {
+      font-size: 38px;
+      font-weight: 800;
+      color: #fbbf24;
+      line-height: 1;
+    }
+    .timer-unit {
+      font-size: 12px;
+      font-weight: 800;
+      color: #e5dfd3;
+      margin-top: 4px;
+    }
+    .seq-bars {
+      display: flex;
+      gap: 6px;
+    }
+    .seq-cell {
+      width: 38px;
+      height: 48px;
+      border-radius: 7px;
+      border: 2px solid #353f52;
+      background: #0b0d10;
+      color: #d6d0c5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      font-weight: 800;
+    }
+    .seq-cell.danger {
+      background: #dc2626;
+      border-color: #fca5a5;
+      color: #ffffff;
+    }
+    .auction-main-grid {
+      width: 100%;
+      height: 700px;
+      display: grid;
+      grid-template-columns: 540px 1fr;
+      gap: 24px;
+    }
+    .lot-column {
+      padding: 26px 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .lot-header {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      font-size: 16px;
+      font-weight: 800;
+      padding-bottom: 12px;
+      border-bottom: 2px solid #3b382f;
+    }
+    .fc-card {
+      width: 440px;
+      background: #d4a72c;
+      color: #140f02;
+      border: 3px solid #faecc7;
+      border-radius: 16px;
+      padding: 24px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .fc-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: stretch;
+      gap: 18px;
+    }
+    .fc-ovr-col {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .fc-brand-tag {
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      color: #140f02;
+    }
+    .fc-ovr-num {
+      font-size: 72px;
+      font-weight: 900;
+      line-height: 0.95;
+      color: #140f02;
+    }
+    .fc-pos-badge {
+      display: inline-block;
+      background: #140f02;
+      color: #faecc7;
+      font-size: 20px;
+      font-weight: 900;
+      padding: 4px 12px;
+      border-radius: 6px;
+      align-self: flex-start;
+    }
+    .fc-meta-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 16px;
+      font-weight: 800;
+      color: #140f02;
+    }
+    .fc-portrait-box {
+      width: 196px;
+      height: 188px;
+      background: #171b22;
+      border: 2px solid #140f02;
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .fc-initials {
+      font-size: 56px;
+      font-weight: 900;
+      color: #fbbf24;
+    }
+    .fc-club-sub {
+      font-size: 16px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+    .fc-name-bar {
+      background: #140f02;
+      color: #faecc7;
+      text-align: center;
+      padding: 10px 14px;
+      border-radius: 8px;
+    }
+    .fc-player-name {
+      font-size: 26px;
+      font-weight: 900;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+    .fc-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px 14px;
+      padding-top: 4px;
+    }
+    .fc-stat-item {
+      background: rgba(20, 15, 2, 0.12);
+      border: 1px solid rgba(20, 15, 2, 0.35);
+      border-radius: 6px;
+      padding: 6px 10px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 17px;
+      font-weight: 900;
+      color: #140f02;
+    }
+    .scouting-box {
+      width: 100%;
+      background: #12151c;
+      border: 2px solid #353f52;
+      border-radius: 10px;
+      padding: 14px 18px;
+    }
+    .scouting-title {
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #fbbf24;
+    }
+    .scouting-copy {
+      font-size: 15px;
+      font-weight: 600;
+      color: #f0eadf;
+      margin-top: 4px;
+    }
+    .consoles-column {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+    .consoles-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      flex: 1;
+    }
+    .bid-console {
+      background: #151922;
+      border: 2px solid #364154;
+      border-radius: 16px;
+      padding: 22px 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .bid-console.leading {
+      border-color: #f59e0b;
+      background: #1f1b12;
+    }
+    .console-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .console-club {
+      font-size: 22px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+    .console-budget {
+      font-size: 18px;
+      font-weight: 800;
+      color: #34d399;
+    }
+    .console-step-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+    .step-btn {
+      background: #222938;
+      border: 2px solid #475569;
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 800;
+      padding: 12px 0;
+      border-radius: 8px;
+      text-align: center;
+    }
+    .step-btn.fired {
+      background: #fbbf24;
+      border-color: #fde68a;
+      color: #140f02;
+    }
+    .console-primary-bid {
+      background: #d49b27;
+      color: #140f02;
+      font-size: 18px;
+      font-weight: 900;
+      padding: 14px;
+      border-radius: 10px;
+      text-align: center;
+    }
+    .sold-banner {
+      background: #064e3b;
+      border: 3px solid #34d399;
+      border-radius: 14px;
+      padding: 18px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .sold-tag {
+      background: #34d399;
+      color: #042f2e;
+      font-size: 18px;
+      font-weight: 900;
+      padding: 6px 16px;
+      border-radius: 8px;
+      letter-spacing: 0.06em;
+    }
+    .sold-text {
+      font-size: 22px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+    .sold-price {
+      font-size: 32px;
+      font-weight: 800;
+      color: #a7f3d0;
+    }
+  </style>
+  <div id="root" data-composition-id="scene-auction" data-width="1920" data-height="1080">
+    <div id="auction-shell" class="scene-shell">
+      <header class="top-nav">
+        <div class="brand-cluster">
+          <div class="brand-mark">BUILD &amp; WIN</div>
+          <div class="brand-title">02 · LIVE TRANSFER AUCTION</div>
+          <div class="room-badge mono">LOT #1 / 100 (RANDOM ORDER)</div>
+        </div>
+        <div class="nav-pills">
+          <div class="nav-pill">1. Lobby</div>
+          <div class="nav-pill active">2. Live Auction (1/99)</div>
+          <div class="nav-pill">3. Squads (11+5)</div>
+          <div class="nav-pill">4. Semi-Finals &amp; Final</div>
+        </div>
+      </header>
+
+      <div class="auction-layout">
+        <div class="panel countdown-bar">
+          <div class="bid-readout">
+            <div class="state-pill mono">ACTIVE BIDDING</div>
+            <div>
+              <div class="eyebrow">Current Highest Bid</div>
+              <div style="display: flex; align-items: baseline; margin-top: 4px;">
+                <span id="bid-price-text" class="bid-amount-big mono">EUR 65.0M</span>
+                <span id="bid-owner-text" class="bid-leader-name">Leading: Real Madrid CF</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="timer-cluster">
+            <div class="timer-box">
+              <span class="timer-digits mono">03</span>
+              <span class="timer-unit mono">SEC</span>
+            </div>
+            <div class="seq-bars">
+              <div class="seq-cell mono">10</div>
+              <div class="seq-cell mono">9</div>
+              <div class="seq-cell mono">8</div>
+              <div class="seq-cell mono">7</div>
+              <div class="seq-cell mono">6</div>
+              <div class="seq-cell mono">5</div>
+              <div class="seq-cell mono">4</div>
+              <div class="seq-cell danger mono">3</div>
+              <div class="seq-cell danger mono">2</div>
+              <div class="seq-cell danger mono">1</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="auction-main-grid">
+          <div id="auction-lot-panel" class="panel lot-column">
+            <div class="lot-header mono">
+              <span style="color: #fbbf24;">LOT #1 · FISHER-YATES DRAW</span>
+              <span style="color: #ffffff;">Base: EUR 20.0M</span>
+            </div>
+
+            <div id="fc-card-hero" class="fc-card">
+              <div class="fc-card-top">
+                <div class="fc-ovr-col">
+                  <span class="fc-brand-tag">EA SPORTS FC</span>
+                  <span class="fc-ovr-num mono">91</span>
+                  <span class="fc-pos-badge mono">ST</span>
+                  <div class="fc-meta-stack mono">
+                    <span>FRA · #9</span>
+                    <span>Real Madrid</span>
+                  </div>
+                </div>
+
+                <div class="fc-portrait-box">
+                  <span class="fc-initials mono">KM</span>
+                  <span class="fc-club-sub">91 OVR STAR</span>
+                </div>
+              </div>
+
+              <div class="fc-name-bar">
+                <div class="fc-player-name">Kylian Mbappe</div>
+              </div>
+
+              <div class="fc-stats-grid mono">
+                <div class="fc-stat-item"><span>PAC</span><span>96</span></div>
+                <div class="fc-stat-item"><span>DRI</span><span>92</span></div>
+                <div class="fc-stat-item"><span>SHO</span><span>91</span></div>
+                <div class="fc-stat-item"><span>DEF</span><span>29</span></div>
+                <div class="fc-stat-item"><span>PAS</span><span>80</span></div>
+                <div class="fc-stat-item"><span>PHY</span><span>76</span></div>
+              </div>
+            </div>
+
+            <div class="scouting-box">
+              <div class="scouting-title">Transfer Desk Scouting Report</div>
+              <div class="scouting-copy">EA SPORTS FC rating: 91 OVR, 96 Pace, 91 Shooting, and 92 Dribbling.</div>
+            </div>
+          </div>
+
+          <div class="consoles-column">
+            <div class="consoles-grid">
+              <div id="console-1" class="bid-console leading">
+                <div class="console-top">
+                  <span class="console-club">Real Madrid CF</span>
+                  <span class="console-budget mono">EUR 235.0M Left</span>
+                </div>
+                <div class="console-step-row mono">
+                  <div class="step-btn">+1M</div>
+                  <div class="step-btn">+2M</div>
+                  <div class="step-btn">+5M</div>
+                  <div class="step-btn fired">+10M</div>
+                </div>
+                <div class="console-primary-bid mono">LEADING BID · EUR 65.0M</div>
+              </div>
+
+              <div id="console-2" class="bid-console">
+                <div class="console-top">
+                  <span class="console-club">Man City Blue</span>
+                  <span class="console-budget mono">EUR 300.0M Left</span>
+                </div>
+                <div class="console-step-row mono">
+                  <div class="step-btn">+1M</div>
+                  <div class="step-btn">+2M</div>
+                  <div class="step-btn fired">+5M</div>
+                  <div class="step-btn">+10M</div>
+                </div>
+                <div class="console-primary-bid mono">BID EUR 70.0M</div>
+              </div>
+
+              <div id="console-3" class="bid-console">
+                <div class="console-top">
+                  <span class="console-club">North London XI</span>
+                  <span class="console-budget mono">EUR 300.0M Left</span>
+                </div>
+                <div class="console-step-row mono">
+                  <div class="step-btn">+1M</div>
+                  <div class="step-btn">+2M</div>
+                  <div class="step-btn">+5M</div>
+                  <div class="step-btn">+10M</div>
+                </div>
+                <div class="console-primary-bid mono">BID EUR 70.0M</div>
+              </div>
+
+              <div id="console-4" class="bid-console">
+                <div class="console-top">
+                  <span class="console-club">Bavaria FC</span>
+                  <span class="console-budget mono">EUR 300.0M Left</span>
+                </div>
+                <div class="console-step-row mono">
+                  <div class="step-btn">+1M</div>
+                  <div class="step-btn">+2M</div>
+                  <div class="step-btn">+5M</div>
+                  <div class="step-btn">+10M</div>
+                </div>
+                <div class="console-primary-bid mono">BID EUR 70.0M</div>
+              </div>
+            </div>
+
+            <div id="sold-payoff-bar" class="sold-banner">
+              <span class="sold-tag mono">SOLD · LOT #1</span>
+              <span class="sold-text">Kylian Mbappe (91 ST) signed by Real Madrid CF</span>
+              <span class="sold-price mono">EUR 65.0M</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // beat-locked: 7.02s global (0.02s local)
+    tl.fromTo(
+      "#auction-shell",
+      { opacity: 0, scale: 0.97 },
+      { opacity: 1, scale: 1, duration: 0.32, ease: "expo.out" },
+      0.0
+    );
+    tl.fromTo(
+      "#fc-card-hero",
+      { y: 22, scale: 0.95 },
+      { y: 0, scale: 1, duration: 0.35, ease: "back.out(1.4)" },
+      0.05
+    );
+    // beat-grid: owner bid consoles pulse on bids at 8.02s, 9.02s, 10.02s global (1.02s, 2.02s, 3.02s local)
+    tl.fromTo(
+      "#console-2",
+      { scale: 1 },
+      { scale: 1.02, duration: 0.14, ease: "power2.out", yoyo: true, repeat: 1 },
+      1.02
+    );
+    tl.fromTo(
+      "#console-3",
+      { scale: 1 },
+      { scale: 1.02, duration: 0.14, ease: "power2.out", yoyo: true, repeat: 1 },
+      2.02
+    );
+    tl.fromTo(
+      "#console-1",
+      { scale: 1 },
+      { scale: 1.03, duration: 0.16, ease: "power2.out", yoyo: true, repeat: 1 },
+      3.02
+    );
+    // beat-locked: 11.02s global (4.02s local) SOLD banner emphasis
+    tl.fromTo(
+      "#sold-payoff-bar",
+      { scale: 0.94 },
+      { scale: 1, duration: 0.28, ease: "back.out(1.6)" },
+      4.02
+    );
+    tl.to(
+      "#auction-shell",
+      { opacity: 0, y: -28, duration: 0.2, ease: "power3.in" },
+      4.78
+    );
+    window.__timelines = window.__timelines || {};
+    window.__timelines["scene-auction"] = tl;
+  </script>
+</template>

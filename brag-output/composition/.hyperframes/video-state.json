@@ -1,0 +1,263 @@
+{
+  "version": 1,
+  "historyId": "216b2867-4eca-4a93-84b8-0dfa4f165d0f",
+  "currentRevision": "6d45c5b5-cfe8-4ae8-bca7-47ec5919e995",
+  "pendingChanges": false,
+  "files": {
+    "AGENTS.md": {
+      "hash": "1b36171117cb7c18f4100a0db6a3782ff2e096115995733200445cc2e80a4060",
+      "content": "/Users/aashish11/.cache/hyperframes/history/216b2867-4eca-4a93-84b8-0dfa4f165d0f/blobs/1b/1b36171117cb7c18f4100a0db6a3782ff2e096115995733200445cc2e80a4060"
+    },
+    "CLAUDE.md": {
+      "hash": "1b36171117cb7c18f4100a0db6a3782ff2e096115995733200445cc2e80a4060",
+      "content": "/Users/aashish11/.cache/hyperframes/history/216b2867-4eca-4a93-84b8-0dfa4f165d0f/blobs/1b/1b36171117cb7c18f4100a0db6a3782ff2e096115995733200445cc2e80a4060"
+    },
+    "assets/music/audio-data.json": {
+      "hash": "c6c672205375622232e6dad69c4ce0bc812569a403b209db2e4add8a34d8ac2a",
+      "content": "/Users/aashish11/.cache/hyperframes/history/216b2867-4eca-4a93-84b8-0dfa4f165d0f/blobs/c6/c6c672205375622232e6dad69c4ce0bc812569a403b209db2e4add8a34d8ac2a"
+    },
+    "assets/sfx/casino/card-slide-1.ogg": {
+      "hash": "006cf9822d15d7063f8899e56041f41646df30adb6fbd8b974ee5d5420012690",
+      "content": "/Users/aashish11/.cache/hyperframes/history/216b2867-4eca-4a93-84b8-0dfa4f165d0f/blobs/00/006cf9822d15d7063f8899e56041f41646df30adb6fbd8b974ee5d5420012690"
+    },
+    "assets/sfx/impact/impactBell_heavy_000.ogg": {
+      "hash": "94b8bb5f2d43ab65e4bcc32b28562416e9bc2c51d9fd4be1e333660ee52f977f",
+      "content": "/Users/aashish11/.cache/hyperframes/history/216b2867-4eca-4a93-84b8-0dfa4f165d0f/blobs/94/94b8bb5f2d43ab65e4bcc32b28562416e9bc2c51d9fd4be1e333660ee52f977f"
+    },
+    "assets/sfx/impact/impactBell_heavy_003.ogg": {
+      "hash": "5572ccdeb3b62373b86fa955355b3a222c36e815f0636ba16165189a21cf2514",
+      "content": "/Users/aashish11/.cache/hyperframes/history/216b2867-4eca-4a93-84b8-0dfa4f165d0f/blobs/55/5572ccdeb3b62373b86fa955355b3a222c36e815f0636ba16165189a21cf2514"
+    },
+    "assets/sfx/impact/impactSoft_medium_001.ogg": {
+      "hash": "7642a4fd43e547afe4f7adfadb3dabb681c0ff512f52c1674bae30a726841faf",
+      "content": "/Users/aashish11/.cache/hyperframes/history/216b2867-4eca-4a93-84b8-0dfa4f165d0f/blobs/76/7642a4fd43e547afe4f7adfadb3dabb681c0ff512f52c1674bae30a726841faf"
+    },
+    "assets/sfx/impact/impactSoft_medium_002.ogg": {
+      "hash": "5069e3571a77d7f7aae9ef71d0364aa245fb7d64a7c8cc9956f221d03088c089",
+      "content": "/Users/aashish11/.cache/hyperframes/history/216b2867-4eca-4a93-84b8-0dfa4f165d0f/blobs/50/5069e3571a77d7f7aae9ef71d0364aa245fb7d64a7c8cc9956f221d03088c089"
+    },
+    "assets/sfx/impact/impactSoft_medium_004.ogg": {
+      "hash": "b0a4dea90eed47accf50b768beff1166f2f1486fb139e4d025b2427637624bca",
+      "content": "/Users/aashish11/.cache/hyperframes/history/216b2867-4eca-4a93-84b8-0dfa4f165d0f/blobs/b0/b0a4dea90eed47accf50b768beff1166f2f1486fb139e4d025b2427637624bca"
+    },
+    "assets/sfx/interface/click_002.ogg": {
+      "hash": "adcd1f4adc35f1b41bc1b5bbefeff7aa44f2f3f0d96d3199b544140c7c1e761c",
+      "content": "/Users/aashish11/.cache/hyperframes/history/216b2867-4eca-4a93-84b8-0dfa4f165d0f/blobs/ad/adcd1f4adc35f1b41bc1b5bbefeff7aa44f2f3f0d96d3199b544140c7c1e761c"
+    },
+    "assets/sfx/interface/click_003.ogg": {
+      "hash": "2fa929138bc3a0f432696588f66eac94b8f6d463905ec8808c6461ce4b054292",
+      "content": "/Users/aashish11/.cache/hyperframes/history/216b2867-4eca-4a93-84b8-0dfa4f165d0f/blobs/2f/2fa929138bc3a0f432696588f66eac94b8f6d463905ec8808c6461ce4b054292"
+    },
+    "assets/sfx/interface/click_005.ogg": {
+      "hash": "a3ee7ebb036bc3cdc218ae52bb27548c4f49bcf07505274f8b61b1af8236acc2",
+      "content": "/Users/aashish11/.cache/hyperframes/history/216b2867-4eca-4a93-84b8-0dfa4f165d0f/blobs/a3/a3ee7ebb036bc3cdc218ae52bb27548c4f49bcf07505274f8b61b1af8236acc2"
+    },
+    "compositions/scene-auction.html": {
+      "hash": "aef4cd68cd8459fc110f1af2fb60bd6df58e11d22c719e9c20414462e8dde708",
+      "content": "/Users/aashish11/.cache/hyperframes/history/216b2867-4eca-4a93-84b8-0dfa4f165d0f/blobs/ae/aef4cd68cd8459fc110f1af2fb60bd6df58e11d22c719e9c20414462e8dde708"
+    },
+    "compositions/scene-hook.html": {
+      "hash": "a5dcefd70ed7162753661e2d803ca4057f28558bfd8397e063884362f2eb8f12",
+      "content": "/Users/aashish11/.cache/hyperframes/history/216b2867-4eca-4a93-84b8-0dfa4f165d0f/blobs/a5/a5dcefd70ed7162753661e2d803ca4057f28558bfd8397e063884362f2eb8f12"
+    },
+    "compositions/scene-lobby.html": {
+      "hash": "1d6f7aa9051331c158237d7b8b189f6a3264ce77efd657a2d10da65243ab1fba",
+      "content": "/Users/aashish11/.cache/hyperframes/history/216b2867-4eca-4a93-84b8-0dfa4f165d0f/blobs/1d/1d6f7aa9051331c158237d7b8b189f6a3264ce77efd657a2d10da65243ab1fba"
+    },
+    "compositions/scene-outro.html": {
+      "hash": "5c64ee80f140382790f2bd3877ff02e7bfbbf95b23ceb35af784318ef7b11c19",
+      "content": "/Users/aashish11/.cache/hyperframes/history/216b2867-4eca-4a93-84b8-0dfa4f165d0f/blobs/5c/5c64ee80f140382790f2bd3877ff02e7bfbbf95b23ceb35af784318ef7b11c19"
+    },
+    "compositions/scene-squads.html": {
+      "hash": "51717561f7d4105773e348dc4829c3239449d0d922efb8bdb69fa7ee19634753",
+      "content": "/Users/aashish11/.cache/hyperframes/history/216b2867-4eca-4a93-84b8-0dfa4f165d0f/blobs/51/51717561f7d4105773e348dc4829c3239449d0d922efb8bdb69fa7ee19634753"
+    },
+    "hyperframes.json": {
+      "hash": "3af6ecb4d7f8c0cf28a50880f71291f27406c4548e5db2ea2d57430abd99e0e1",
+      "content": "/Users/aashish11/.cache/hyperframes/history/216b2867-4eca-4a93-84b8-0dfa4f165d0f/blobs/3a/3af6ecb4d7f8c0cf28a50880f71291f27406c4548e5db2ea2d57430abd99e0e1"
+    },
+    "index.html": {
+      "hash": "ef92e4e497be400a26946250749ca9f9a0c390ea9deb3e08d4db717cae5bc1f8",
+      "content": "/Users/aashish11/.cache/hyperframes/history/216b2867-4eca-4a93-84b8-0dfa4f165d0f/blobs/ef/ef92e4e497be400a26946250749ca9f9a0c390ea9deb3e08d4db717cae5bc1f8"
+    },
+    "meta.json": {
+      "hash": "a98aca72646aa06cd241910c948955c6455a0ab3059f9ff036c0cdb42ff1aa47",
+      "content": "/Users/aashish11/.cache/hyperframes/history/216b2867-4eca-4a93-84b8-0dfa4f165d0f/blobs/a9/a98aca72646aa06cd241910c948955c6455a0ab3059f9ff036c0cdb42ff1aa47"
+    },
+    "package.json": {
+      "hash": "89fd55e99598a0ee3d12cd3e1993fa6c7c502df4ca11df7f1afea8c4ba5e7336",
+      "content": "/Users/aashish11/.cache/hyperframes/history/216b2867-4eca-4a93-84b8-0dfa4f165d0f/blobs/89/89fd55e99598a0ee3d12cd3e1993fa6c7c502df4ca11df7f1afea8c4ba5e7336"
+    },
+    "assets/music/happy-beats-business-moves-vol-1-by-ende-dot-app.mp3": {
+      "hash": "aa56ab1cdcbef6b05566c6a7c114323078580ccf6a740a9e6c6b6c4b40b4389f",
+      "content": "/Users/aashish11/.cache/hyperframes/history/216b2867-4eca-4a93-84b8-0dfa4f165d0f/blobs/aa/aa56ab1cdcbef6b05566c6a7c114323078580ccf6a740a9e6c6b6c4b40b4389f"
+    }
+  },
+  "revisions": {
+    "6d45c5b5-cfe8-4ae8-bca7-47ec5919e995": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1793082920449,
+      "endedAt": 1793082920460,
+      "files": {
+        "compositions/scene-hook.html": {
+          "before": "/Users/aashish11/.cache/hyperframes/history/216b2867-4eca-4a93-84b8-0dfa4f165d0f/blobs/ca/ca73d10347d3a888d333375fdabcd64873b012f626a4362a0612ba1a7306da4b",
+          "after": "/Users/aashish11/.cache/hyperframes/history/216b2867-4eca-4a93-84b8-0dfa4f165d0f/blobs/a5/a5dcefd70ed7162753661e2d803ca4057f28558bfd8397e063884362f2eb8f12"
+        },
+        "compositions/scene-outro.html": {
+          "before": "/Users/aashish11/.cache/hyperframes/history/216b2867-4eca-4a93-84b8-0dfa4f165d0f/blobs/6b/6b152f7db977cc147e21bfd63a8ca6e23cd7fc5ce982a8ed7c562f0c29cc92af",
+          "after": "/Users/aashish11/.cache/hyperframes/history/216b2867-4eca-4a93-84b8-0dfa4f165d0f/blobs/5c/5c64ee80f140382790f2bd3877ff02e7bfbbf95b23ceb35af784318ef7b11c19"
+        },
+        "compositions/scene-squads.html": {
+          "before": "/Users/aashish11/.cache/hyperframes/history/216b2867-4eca-4a93-84b8-0dfa4f165d0f/blobs/53/53a44c410d42f38cdf2d9b8b4c8884bccb3befdc4476ec9fd15ee3c47d0e30fc",
+          "after": "/Users/aashish11/.cache/hyperframes/history/216b2867-4eca-4a93-84b8-0dfa4f165d0f/blobs/51/51717561f7d4105773e348dc4829c3239449d0d922efb8bdb69fa7ee19634753"
+        },
+        "index.html": {
+          "before": "/Users/aashish11/.cache/hyperframes/history/216b2867-4eca-4a93-84b8-0dfa4f165d0f/blobs/3b/3baae69df99c9b3f5c1e4e1a9edbc185b394247d4d40ac4ae1687b12d70f9a5b",
+          "after": "/Users/aashish11/.cache/hyperframes/history/216b2867-4eca-4a93-84b8-0dfa4f165d0f/blobs/ef/ef92e4e497be400a26946250749ca9f9a0c390ea9deb3e08d4db717cae5bc1f8"
+        }
+      }
+    }
+  },
+  "checks": {
+    "latest": {
+      "revision": "6d45c5b5-cfe8-4ae8-bca7-47ec5919e995",
+      "id": "59c0c7ad-417f-4202-a7f1-28b846e01696"
+    },
+    "revisions": {
+      "6d45c5b5-cfe8-4ae8-bca7-47ec5919e995": [
+        {
+          "id": "5be1f5a8-902f-4de4-a9ad-d84981711bb8",
+          "scope": "project",
+          "report": "/Users/aashish11/Desktop/jp/football_auction_tournament/brag-output/composition/.hyperframes/artifacts/checks/5be1f5a8-902f-4de4-a9ad-d84981711bb8.json",
+          "metadata": {
+            "ok": false,
+            "browserSkipped": true,
+            "options": {
+              "samples": 9,
+              "atTransitions": false,
+              "maxIssues": 80,
+              "collapseStatic": true,
+              "tolerance": 2,
+              "timeout": 3000,
+              "contrast": true,
+              "strict": false,
+              "snapshots": false,
+              "browserGpuMode": "auto"
+            }
+          },
+          "createdAt": 1793082922522,
+          "contentHash": "638e95979afa393e37fb9085e3f5c5ddb0882ab238482dc3df128ca9a48782aa",
+          "revision": "6d45c5b5-cfe8-4ae8-bca7-47ec5919e995",
+          "inputFingerprint": "0b57e3bbf02c0b4ecbbbdcfb2c443e9e8b3e6d85a12486c2d47fe2c77930479c",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "id": "59c0c7ad-417f-4202-a7f1-28b846e01696",
+          "scope": "project",
+          "report": "/Users/aashish11/Desktop/jp/football_auction_tournament/brag-output/composition/.hyperframes/artifacts/checks/59c0c7ad-417f-4202-a7f1-28b846e01696.json",
+          "metadata": {
+            "ok": true,
+            "browserSkipped": false,
+            "options": {
+              "samples": 9,
+              "atTransitions": false,
+              "maxIssues": 80,
+              "collapseStatic": true,
+              "tolerance": 2,
+              "timeout": 3000,
+              "contrast": true,
+              "strict": false,
+              "snapshots": false,
+              "browserGpuMode": "auto"
+            }
+          },
+          "createdAt": 1793082950892,
+          "contentHash": "815eed562aeee4241a94719df023639297eb4f06e4cec7ab555e77a86712757a",
+          "revision": "6d45c5b5-cfe8-4ae8-bca7-47ec5919e995",
+          "inputFingerprint": "0b57e3bbf02c0b4ecbbbdcfb2c443e9e8b3e6d85a12486c2d47fe2c77930479c",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        }
+      ]
+    },
+    "unversioned": [
+      {
+        "id": "957669cb-0217-40b7-b257-251e07048456",
+        "scope": "project",
+        "report": "/Users/aashish11/Desktop/jp/football_auction_tournament/brag-output/composition/.hyperframes/artifacts/checks/957669cb-0217-40b7-b257-251e07048456.json",
+        "metadata": {
+          "ok": false,
+          "browserSkipped": true,
+          "options": {
+            "samples": 9,
+            "atTransitions": false,
+            "maxIssues": 80,
+            "collapseStatic": true,
+            "tolerance": 2,
+            "timeout": 3000,
+            "contrast": true,
+            "strict": false,
+            "snapshots": false,
+            "browserGpuMode": "auto"
+          }
+        },
+        "createdAt": 1793082774814,
+        "contentHash": "638e95979afa393e37fb9085e3f5c5ddb0882ab238482dc3df128ca9a48782aa",
+        "revision": null,
+        "inputFingerprint": "b039fae1b3c0ef90cf2eca6428494cae0b09e14a3a9bc9e2ade7e6038e2b7c54",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "id": "a6d944e7-75e8-4fe3-9c3f-24f4b561095e",
+        "scope": "project",
+        "report": "/Users/aashish11/Desktop/jp/football_auction_tournament/brag-output/composition/.hyperframes/artifacts/checks/a6d944e7-75e8-4fe3-9c3f-24f4b561095e.json",
+        "metadata": {
+          "ok": false,
+          "browserSkipped": false,
+          "options": {
+            "samples": 9,
+            "atTransitions": false,
+            "maxIssues": 80,
+            "collapseStatic": true,
+            "tolerance": 2,
+            "timeout": 3000,
+            "contrast": true,
+            "strict": false,
+            "snapshots": false,
+            "browserGpuMode": "auto"
+          }
+        },
+        "createdAt": 1793082812697,
+        "contentHash": "912a85b0961081a99bee5b18488caf559b5015b1166b92158d0f5c33d142dea2",
+        "revision": null,
+        "inputFingerprint": "b039fae1b3c0ef90cf2eca6428494cae0b09e14a3a9bc9e2ade7e6038e2b7c54",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      }
+    ]
+  },
+  "snapshots": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  },
+  "renders": {
+    "latest": {
+      "id": "3dccf2d8-4d05-4746-9205-6a1d5e2db90f",
+      "completedAt": 1793083053654,
+      "output": "/Users/aashish11/Desktop/jp/football_auction_tournament/brag-output/brag.mp4",
+      "status": "completed",
+      "revision": "6d45c5b5-cfe8-4ae8-bca7-47ec5919e995"
+    },
+    "retainedRevisions": [
+      "6d45c5b5-cfe8-4ae8-bca7-47ec5919e995"
+    ]
+  },
+  "pendingArtifactCleanup": []
+}

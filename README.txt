@@ -2,7 +2,7 @@ FC 25 Multiplayer Transfer Auction & Knockout Predictor (Top 80 Players)
 ========================================================================
 How to Run:
 1. Install dependencies: `python3 -m pip install -r requirements.txt`
-2. Start the backend: `python3 app.py`
+2. Start the backend: `python3 -m flask --app api.index run --host 0.0.0.0`
 3. Open `http://127.0.0.1:5000` in a modern browser.
 
 Admin:
@@ -24,8 +24,11 @@ Security notes:
 - The admin panel uses a server-side Flask session, a hashed password, CSRF token,
   secure cookie flags, login throttling, and basic security headers.
 - Multiplayer room state is synchronized through the Flask room API so separate
-  devices can join the same room. The current API store is process-local; use a
-  shared Redis or database store before deploying multiple server workers.
+  devices can join the same room. Configure `UPSTASH_REDIS_REST_URL` and
+  `UPSTASH_REDIS_REST_TOKEN` for reliable persistence across serverless workers;
+  local development uses a process-local store by default. Set `ROOM_STORAGE=redis`
+  to test the Redis connection locally. For phones on the same Wi-Fi, use the
+  computer's LAN IP and port 5000 instead of `127.0.0.1`.
 
 Key Updates:
 - Top 80 Official EA Sports FC 25 Players (ratings 91 down to 85).

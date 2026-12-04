@@ -1,0 +1,436 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      font-family: var(--font-display, "Inter", sans-serif);
+      color: var(--color-ink, #f0eadf);
+    }
+    .mono {
+      font-family: "JetBrains Mono", monospace;
+      font-variant-numeric: tabular-nums;
+    }
+    .scene-shell {
+      position: absolute;
+      left: 112px;
+      top: 66px;
+      width: 1696px;
+      height: 948px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .top-nav {
+      width: 100%;
+      height: 76px;
+      background: #161922;
+      border: 2px solid #2e3646;
+      border-radius: 14px;
+      padding: 0 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand-cluster {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .brand-mark {
+      background: #2b2923;
+      border: 1px solid #6e6657;
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 18px;
+      letter-spacing: 0.04em;
+      padding: 10px 18px;
+      border-radius: 10px;
+    }
+    .brand-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: 0.02em;
+    }
+    .room-badge {
+      background: #182a45;
+      border: 1px solid #4a72a8;
+      color: #b8d4ff;
+      font-size: 15px;
+      font-weight: 800;
+      padding: 6px 14px;
+      border-radius: 8px;
+    }
+    .nav-pills {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #0b0d10;
+      border: 1px solid #2e3646;
+      padding: 6px;
+      border-radius: 10px;
+    }
+    .nav-pill {
+      padding: 8px 16px;
+      border-radius: 7px;
+      font-size: 14px;
+      font-weight: 700;
+      color: #d6d0c5;
+    }
+    .nav-pill.active {
+      background: #d0b986;
+      color: #14110b;
+      font-weight: 800;
+    }
+    .panel {
+      background: #1b1a17;
+      border: 2px solid #3b382f;
+      border-radius: 18px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+    .eyebrow {
+      color: #d0b986;
+      letter-spacing: 0.16em;
+      font-size: 15px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+    .section-title {
+      font-size: 30px;
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: -0.02em;
+      margin-top: 6px;
+    }
+    .squad-tournament-grid {
+      width: 100%;
+      height: 848px;
+      display: grid;
+      grid-template-columns: 860px 1fr;
+      gap: 26px;
+    }
+    .pitch-panel,
+    .bracket-panel {
+      padding: 28px 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .panel-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 16px;
+      border-bottom: 2px solid #3b382f;
+    }
+    .xi-badge {
+      background: #064e3b;
+      border: 2px solid #34d399;
+      color: #a7f3d0;
+      font-size: 16px;
+      font-weight: 800;
+      padding: 8px 16px;
+      border-radius: 8px;
+    }
+    .pitch-surface {
+      width: 100%;
+      height: 690px;
+      background: #0f3d23;
+      border: 3px solid #2d7a4d;
+      border-radius: 14px;
+      padding: 26px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .pitch-row {
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+    }
+    .pitch-slot {
+      width: 182px;
+      background: #0b0d10;
+      border: 2px solid #d0b986;
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .slot-pos {
+      background: #2b2923;
+      color: #d0b986;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 4px 7px;
+      border-radius: 5px;
+    }
+    .slot-name {
+      font-size: 15px;
+      font-weight: 800;
+      color: #ffffff;
+      white-space: nowrap;
+    }
+    .slot-ovr {
+      font-size: 16px;
+      font-weight: 900;
+      color: #fbbf24;
+    }
+    .bracket-stack {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 690px;
+      gap: 16px;
+    }
+    .stage-card {
+      background: #12151c;
+      border: 2px solid #364154;
+      border-radius: 14px;
+      padding: 20px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .stage-label {
+      font-size: 14px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #d0b986;
+    }
+    .match-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #0b0d10;
+      border: 1px solid #2e3646;
+      border-radius: 10px;
+      padding: 12px 18px;
+      font-size: 18px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+    .match-score {
+      background: #1e293b;
+      color: #fbbf24;
+      padding: 4px 12px;
+      border-radius: 6px;
+      font-size: 18px;
+      font-weight: 900;
+    }
+    .champion-card {
+      background: #261f10;
+      border: 3px solid #fbbf24;
+      border-radius: 16px;
+      padding: 24px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .champ-label {
+      font-size: 15px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: #fbbf24;
+    }
+    .champ-club {
+      font-size: 34px;
+      font-weight: 900;
+      color: #ffffff;
+      margin-top: 4px;
+    }
+    .champ-prob {
+      background: #fbbf24;
+      color: #140f02;
+      font-size: 20px;
+      font-weight: 900;
+      padding: 12px 20px;
+      border-radius: 10px;
+    }
+  </style>
+  <div id="root" data-composition-id="scene-squads" data-width="1920" data-height="1080">
+    <div id="squads-shell" class="scene-shell">
+      <header class="top-nav">
+        <div class="brand-cluster">
+          <div class="brand-mark">BUILD &amp; WIN</div>
+          <div class="brand-title">03 · SQUAD XI &amp; KNOCKOUT PREDICTOR</div>
+          <div class="room-badge mono">4-3-3 ATTACK · AVG OVR 89.4</div>
+        </div>
+        <div class="nav-pills">
+          <div class="nav-pill">1. Lobby</div>
+          <div class="nav-pill">2. Live Auction</div>
+          <div class="nav-pill active">3. Squads (11+5)</div>
+          <div class="nav-pill active">4. Semi-Finals &amp; Final</div>
+        </div>
+      </header>
+
+      <div class="squad-tournament-grid">
+        <div id="pitch-panel-box" class="panel pitch-panel">
+          <div class="panel-top-row">
+            <div>
+              <div class="eyebrow">Build Your 11 · Position-Adjusted Ratings</div>
+              <h2 class="section-title">Real Madrid CF Playing XI</h2>
+            </div>
+            <div class="xi-badge mono">XI: 11/11 | Extras: 5/5</div>
+          </div>
+
+          <div class="pitch-surface">
+            <div id="pitch-row-fwd" class="pitch-row">
+              <div class="pitch-slot">
+                <span class="slot-pos mono">LW</span>
+                <span class="slot-name">Vini Jr.</span>
+                <span class="slot-ovr mono">89</span>
+              </div>
+              <div class="pitch-slot">
+                <span class="slot-pos mono">ST</span>
+                <span class="slot-name">Mbappe</span>
+                <span class="slot-ovr mono">91</span>
+              </div>
+              <div class="pitch-slot">
+                <span class="slot-pos mono">RW</span>
+                <span class="slot-name">Salah</span>
+                <span class="slot-ovr mono">89</span>
+              </div>
+            </div>
+
+            <div id="pitch-row-mid" class="pitch-row">
+              <div class="pitch-slot">
+                <span class="slot-pos mono">CAM</span>
+                <span class="slot-name">Bellingham</span>
+                <span class="slot-ovr mono">90</span>
+              </div>
+              <div class="pitch-slot">
+                <span class="slot-pos mono">CDM</span>
+                <span class="slot-name">Rodri</span>
+                <span class="slot-ovr mono">91</span>
+              </div>
+              <div class="pitch-slot">
+                <span class="slot-pos mono">CM</span>
+                <span class="slot-name">De Bruyne</span>
+                <span class="slot-ovr mono">90</span>
+              </div>
+            </div>
+
+            <div id="pitch-row-def" class="pitch-row">
+              <div class="pitch-slot">
+                <span class="slot-pos mono">LB</span>
+                <span class="slot-name">Theo H.</span>
+                <span class="slot-ovr mono">87</span>
+              </div>
+              <div class="pitch-slot">
+                <span class="slot-pos mono">CB</span>
+                <span class="slot-name">Van Dijk</span>
+                <span class="slot-ovr mono">89</span>
+              </div>
+              <div class="pitch-slot">
+                <span class="slot-pos mono">CB</span>
+                <span class="slot-name">Saliba</span>
+                <span class="slot-ovr mono">87</span>
+              </div>
+              <div class="pitch-slot">
+                <span class="slot-pos mono">RB</span>
+                <span class="slot-name">Hakimi</span>
+                <span class="slot-ovr mono">86</span>
+              </div>
+            </div>
+
+            <div id="pitch-row-gk" class="pitch-row">
+              <div class="pitch-slot">
+                <span class="slot-pos mono">GK</span>
+                <span class="slot-name">Alisson</span>
+                <span class="slot-ovr mono">89</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="bracket-panel-box" class="panel bracket-panel">
+          <div class="panel-top-row">
+            <div>
+              <div class="eyebrow">Attack · Midfield · Defense · GK · Chemistry</div>
+              <h2 class="section-title">Knockout Bracket Predictor</h2>
+            </div>
+            <div class="room-badge mono">SIMULATED</div>
+          </div>
+
+          <div class="bracket-stack">
+            <div id="sf-stage-card" class="stage-card">
+              <div class="stage-label">Semi-Finals Simulation</div>
+              <div class="match-row">
+                <span>Real Madrid CF (89.4) vs North London XI (87.8)</span>
+                <span class="match-score mono">2 – 1</span>
+              </div>
+              <div class="match-row">
+                <span>Man City Blue (88.9) vs Bavaria FC (87.5)</span>
+                <span class="match-score mono">3 – 1</span>
+              </div>
+            </div>
+
+            <div id="final-stage-card" class="stage-card">
+              <div class="stage-label">Grand Final Prediction · Win Prob 58%</div>
+              <div class="match-row">
+                <span>Real Madrid CF vs Man City Blue</span>
+                <span class="match-score mono">2 – 0</span>
+              </div>
+            </div>
+
+            <div id="champion-banner-card" class="champion-card">
+              <div>
+                <div class="champ-label">Build &amp; Win Room Champion</div>
+                <div class="champ-club">Real Madrid CF</div>
+              </div>
+              <div class="champ-prob mono">CHAMPION · 89.4 OVR</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // beat-locked: 12.02s global (0.02s local)
+    tl.fromTo(
+      "#squads-shell",
+      { opacity: 0, y: 28 },
+      { opacity: 1, y: 0, duration: 0.34, ease: "power4.out" },
+      0.0
+    );
+    // beat-grid: pitch lines lock in at 12.52s, 13.01s, 13.51s global (0.52s, 1.01s, 1.51s local)
+    tl.fromTo(
+      "#pitch-row-fwd",
+      { y: 12 },
+      { y: 0, duration: 0.24, ease: "power3.out" },
+      0.52
+    );
+    tl.fromTo(
+      "#pitch-row-mid",
+      { y: 12 },
+      { y: 0, duration: 0.24, ease: "power3.out" },
+      1.01
+    );
+    tl.fromTo(
+      "#pitch-row-def",
+      { y: 12 },
+      { y: 0, duration: 0.24, ease: "power3.out" },
+      1.51
+    );
+    // beat-locked: 14.52s global (2.52s local) Champion card reveal
+    tl.fromTo(
+      "#champion-banner-card",
+      { scale: 0.94 },
+      { scale: 1, duration: 0.32, ease: "back.out(1.5)" },
+      2.52
+    );
+    tl.to(
+      "#squads-shell",
+      { opacity: 0, scale: 0.98, duration: 0.2, ease: "power3.in" },
+      4.78
+    );
+    window.__timelines = window.__timelines || {};
+    window.__timelines["scene-squads"] = tl;
+  </script>
+</template>

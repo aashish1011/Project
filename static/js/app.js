@@ -334,6 +334,9 @@
     let roomChannel = null;
     let roomServerSyncTimer = null;
     let roomServerCreated = false;
+    let roomPendingSaves = 0;
+    let roomSaveQueue = Promise.resolve();
+    let roomRevision = 0;
 
     function rememberRoomSession() {
       if (!state.roomActive || !state.roomCode) return;
@@ -381,7 +384,7 @@
       }
     }
 
-    function applyRoomSnapshot(parsed, ownerId = null, memberCount = null) {
+    function applyRoomSnapshot(parsed, ownerId = null, memberCount = null, revision = null) {
       if (!parsed || !Array.isArray(parsed.players) || !parsed.owners) return false;
       state.roomActive = true;
       state.roomCode = parsed.roomCode || state.roomCode;
@@ -406,7 +409,13 @@
       if (parsed.lineupBuilder) state.lineupBuilder = parsed.lineupBuilder;
       if (ownerId) state.localOwnerId = Number(ownerId);
       if (memberCount !== null) state.serverMemberCount = Number(memberCount) || 0;
+      if (revision !== null) roomRevision = Number(revision) || 0;
       roomServerCreated = true;
+      if (state.timerRunning && !timerInterval) startTimerLoop();
+      if (!state.timerRunning && timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
       preloadUpcomingPhotos(state.currentIndex, 10);
       renderAll();
       if (state.roomMode === 'lineup' && state.auctionStarted) switchView('lineup');
@@ -415,17 +424,23 @@
       return true;
     }
 
+    async function refreshRoomFromServer() {
+      if (!state.roomActive || !state.roomCode || roomPendingSaves) return;
+      try {
+        const code = state.roomCode;
+        const response = await fetch('/api/rooms/' + encodeURIComponent(code), { cache: 'no-store' });
+        if (!response.ok) return;
+        const data = await response.json();
+        if (!roomPendingSaves && state.roomCode === code && data.snapshot) {
+          applyRoomSnapshot(data.snapshot, null, data.memberCount, data.revision);
+        }
+      } catch (e) {}
+    }
+
     function startRoomServerPolling() {
       clearInterval(roomServerSyncTimer);
-      roomServerSyncTimer = setInterval(async () => {
-        if (!state.roomActive || !state.roomCode) return;
-        try {
-          const response = await fetch('/api/rooms/' + encodeURIComponent(state.roomCode), { cache: 'no-store' });
-          if (!response.ok) return;
-          const data = await response.json();
-          if (data.snapshot) applyRoomSnapshot(data.snapshot, null, data.memberCount);
-        } catch (e) {}
-      }, 1500);
+      roomServerSyncTimer = setInterval(refreshRoomFromServer, 1500);
+      refreshRoomFromServer();
     }
 
     function setupBroadcastChannel() {
@@ -435,11 +450,6 @@
           roomChannel = new BroadcastChannel('fc25_room_' + state.roomCode);
           roomChannel.onmessage = (ev) => {
             handleRoomMessage(ev.data);
-            if (ev.data && ev.data.type === 'SYNC_STATE') {
-              const incoming = ev.data.payload;
-              if (!incoming || !Array.isArray(incoming.players) || !incoming.owners) return;
-              applyRoomSnapshot(incoming);
-            }
           };
         }
       } catch (e) {}
@@ -472,26 +482,38 @@
         };
         rememberRoomSession();
         localStorage.setItem('fc25_room_' + state.roomCode, JSON.stringify(snapshot));
-        const method = roomServerCreated ? 'PUT' : 'POST';
-        const endpoint = method === 'POST'
-          ? '/api/rooms'
-          : '/api/rooms/' + encodeURIComponent(state.roomCode);
-        fetch(endpoint, {
-          method,
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(snapshot),
-          keepalive: true
+        roomPendingSaves += 1;
+        const save = roomSaveQueue.catch(() => {}).then(() => {
+          const method = roomServerCreated ? 'PUT' : 'POST';
+          const endpoint = method === 'POST'
+            ? '/api/rooms'
+            : '/api/rooms/' + encodeURIComponent(snapshot.roomCode);
+          return fetch(endpoint, {
+            method,
+            headers: { 'Content-Type': 'application/json', ...(method === 'PUT' ? { 'X-Room-Revision': String(roomRevision) } : {}) },
+            body: JSON.stringify(snapshot),
+            keepalive: true
+          });
         }).then(async response => {
-          if (response.ok) {
-            roomServerCreated = true;
-            const data = await response.json();
-            if (data.memberCount) state.serverMemberCount = Number(data.memberCount);
-          }
-        }).catch(() => {});
-        if (roomChannel) {
-          roomChannel.postMessage({ type: 'SYNC_STATE', payload: snapshot });
-        }
-      } catch (e) {}
+          const data = await response.json().catch(() => ({}));
+          if (!response.ok) throw new Error(data.error || `Room save failed (${response.status})`);
+          roomServerCreated = true;
+          roomRevision = Number(data.revision) || 0;
+          if (data.memberCount) state.serverMemberCount = Number(data.memberCount);
+          return data;
+        }).finally(() => { roomPendingSaves -= 1; });
+        roomSaveQueue = save;
+        // Most game actions do not await a save; keep errors observable there.
+        save.catch(error => {
+          console.error(error);
+          notify(error.message);
+          if (roomPendingSaves === 0) refreshRoomFromServer();
+        });
+        return save;
+      } catch (e) {
+        console.error(e);
+        return Promise.reject(e);
+      }
     }
 
     // ============================================================================
@@ -768,10 +790,11 @@
       return code;
     }
 
-    function createRoom() {
+    async function createRoom() {
       const codeInput = createUniqueRoomId();
       state.roomCode = codeInput;
       roomServerCreated = false;
+      roomRevision = 0;
       state.serverMemberCount = 1;
       state.roomActive = true;
       state.hostOwnerId = 1;
@@ -801,7 +824,13 @@
       document.getElementById('input-room-code').value = state.roomCode;
       setupBroadcastChannel();
       rememberRoomSession();
-      broadcastRoomState();
+      try {
+        await broadcastRoomState();
+      } catch (error) {
+        goHome(true);
+        notify(`Could not create room: ${error.message}`);
+        return;
+      }
       startRoomServerPolling();
       document.getElementById('created-room-id').textContent = state.roomCode;
       document.getElementById('room-created-strip').classList.remove('hidden');
@@ -842,13 +871,23 @@
       document.getElementById('room-start-blocked-modal')?.classList.add('hidden');
     }
 
-    function startAuction() {
+    async function startAuction() {
       if (!isRoomHost()) {
         notify('Only the room creator can start the auction.');
         return;
       }
       if (state.auctionStarted) return;
-      if (getClaimedRoomMemberCount() < 2) {
+      try {
+        const response = await fetch('/api/rooms/' + encodeURIComponent(state.roomCode), { cache: 'no-store' });
+        const data = await response.json().catch(() => ({}));
+        if (!response.ok) throw new Error(data.error || `Room check failed (${response.status})`);
+        state.serverMemberCount = Number(data.memberCount) || 0;
+        roomRevision = Number(data.revision) || 0;
+      } catch (error) {
+        notify(`Could not check room: ${error.message}`);
+        return;
+      }
+      if (state.serverMemberCount < state.roomSize) {
         showRoomStartBlocked();
         return;
       }
@@ -862,7 +901,6 @@
       state.currentBid = 0;
       state.currentBidder = null;
       startOrReset10sTimer();
-      broadcastRoomState();
       switchView('auction');
       notify('Auction started for everyone in the room.');
     }
@@ -872,28 +910,25 @@
       if (!codeInput) return;
       let parsed = null;
       let ownerId = null;
+      let revision = 0;
       try {
-        const response = await fetch('/api/rooms/' + encodeURIComponent(codeInput) + '/join', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' }
-        });
-        if (response.ok) {
-          const data = await response.json();
-          parsed = data.snapshot;
-          ownerId = data.ownerId;
-          state.serverMemberCount = Number(data.memberCount) || 0;
-        }
-      } catch (e) {}
-
-      // Keep same-device rooms working if the backend is unavailable.
-      if (!parsed) {
-        try {
-          const saved = localStorage.getItem('fc25_room_' + codeInput);
-          if (saved) parsed = JSON.parse(saved);
-        } catch (e) {}
+        const savedSlot = Number(sessionStorage.getItem('fc25_member_slot_' + codeInput));
+        const reconnecting = savedSlot >= 1 && savedSlot <= 4;
+        const response = await fetch('/api/rooms/' + encodeURIComponent(codeInput) + (reconnecting ? '' : '/join'), reconnecting
+          ? { cache: 'no-store' }
+          : { method: 'POST', headers: { 'Content-Type': 'application/json' } });
+        const data = await response.json().catch(() => ({}));
+        if (!response.ok) throw new Error(data.error || `Room join failed (${response.status})`);
+        parsed = data.snapshot;
+        ownerId = reconnecting ? savedSlot : data.ownerId;
+        state.serverMemberCount = Number(data.memberCount) || 0;
+        revision = Number(data.revision) || 0;
+      } catch (error) {
+        notify(`Could not join room: ${error.message}`);
+        return;
       }
 
-      if (parsed && applyRoomSnapshot(parsed, ownerId)) {
+      if (parsed && applyRoomSnapshot(parsed, ownerId, state.serverMemberCount, revision)) {
           if (!ownerId) state.localOwnerId = claimRoomSlot(state.roomCode, state.roomSize);
           state.explicitRoomExit = false;
           state.gameEnded = false;
@@ -954,6 +989,7 @@
     // ============================================================================
     function startOrReset10sTimer() {
       clearInterval(timerInterval);
+      timerInterval = null;
       state.timerSeconds = 10;
       state.timerRunning = true;
       state.timerPaused = false;
@@ -963,6 +999,11 @@
       renderTimerBar();
       broadcastRoomState();
 
+      startTimerLoop();
+    }
+
+    function startTimerLoop() {
+      clearInterval(timerInterval);
       // Check frequently, but only display/play a tick when a whole second has
       // actually elapsed. This prevents a fast-looking countdown caused by
       // timer drift while still keeping the two clients in sync.
@@ -974,11 +1015,12 @@
           state.timerSeconds = remaining;
           if (remaining > 0) playSound('tick');
           renderTimerBar();
-          broadcastRoomState();
         }
 
         if (remaining <= 0) {
           clearInterval(timerInterval);
+          timerInterval = null;
+          if (!isRoomHost()) return;
           state.timerRunning = false;
           state.timerStartedAt = 0;
           renderTimerBar();
@@ -990,6 +1032,7 @@
 
     function stopTimer() {
       clearInterval(timerInterval);
+      timerInterval = null;
       state.timerSeconds = 10;
       state.timerRunning = false;
       state.timerPaused = false;
@@ -1000,7 +1043,7 @@
     }
 
     function togglePauseTimer() {
-      if (!state.timerRunning) return;
+      if (!state.timerRunning || !isRoomHost()) return;
       state.timerPaused = !state.timerPaused;
       if (state.timerPaused) {
         state.timerPausedAt = Date.now();
@@ -1138,7 +1181,7 @@
       const prevBtn = document.getElementById('btn-prev-player');
       const nextBtn = document.getElementById('btn-next-player');
       const passBtn = document.getElementById('btn-pass-player');
-      if (pauseBtn) pauseBtn.disabled = !state.timerRunning;
+      if (pauseBtn) pauseBtn.disabled = !state.timerRunning || !isRoomHost();
       if (prevBtn) prevBtn.disabled = state.timerRunning;
       if (nextBtn) nextBtn.disabled = state.timerRunning;
       if (passBtn) passBtn.disabled = Boolean(state.currentBidder) || state.auctionComplete;
@@ -1216,7 +1259,6 @@
       state.passRequest = null;
       playSound('bid');
       startOrReset10sTimer();
-      broadcastRoomState();
       renderAuctionView();
 
       document.getElementById('auction-status-line').innerHTML =
@@ -1306,7 +1348,6 @@
           state.passRequest = null;
           startOrReset10sTimer();
           preloadUpcomingPhotos(state.currentIndex, 10);
-          broadcastRoomState();
           renderAll();
           return;
         }
@@ -1446,7 +1487,7 @@
       document.querySelectorAll('.post-room-nav').forEach(el => el.classList.toggle('hidden', !state.roomActive));
       ['tab-auction', 'tab-squads', 'tab-tournament'].forEach(id => document.getElementById(id)?.classList.toggle('hidden', !state.roomActive || state.roomMode === 'lineup'));
       document.getElementById('room-mode-title').textContent = state.roomMode === 'lineup' ? 'Lineup Builder players' : 'Players in this room';
-      document.getElementById('lobby-owner-count-label').textContent = state.roomSize + ' Active Owners';
+      document.getElementById('lobby-owner-count-label').textContent = `${state.serverMemberCount} / ${state.roomSize} Joined`;
       const grid = document.getElementById('lobby-owners-grid');
       let html = '';
       for (let i = 1; i <= state.roomSize; i++) {
@@ -2769,21 +2810,19 @@
       notify('Room reset complete. Player pool reshuffled and owners restored to EUR 300.0M.');
     }
 
-    function isReloadNavigation() {
-      const navigation = performance.getEntriesByType?.('navigation')?.[0];
-      return navigation?.type === 'reload' || performance.navigation?.type === 1;
-    }
-
     window.addEventListener('storage', (event) => {
       if (!event.key || !event.key.startsWith('fc25_left_') || !event.newValue) return;
       try { handleRoomMessage(JSON.parse(event.newValue)); } catch (e) {}
     });
 
-    // A normal refresh is intentionally silent: the room is restored below.
-    // Closing the tab or navigating away announces the owner's team to peers.
-    window.addEventListener('beforeunload', () => {
-      if (!isReloadNavigation() && state.roomActive && !state.explicitRoomExit) announcePlayerLeft();
+    window.addEventListener('focus', refreshRoomFromServer);
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) refreshRoomFromServer();
     });
+
+    // A refresh and a tab close both fire beforeunload, and the navigation entry
+    // describes how this page was opened, not what the user is doing next. Only
+    // the explicit Home/Leave action should end a room for the other players.
 
     window.onload = () => {
       initRoomState(false);

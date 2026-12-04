@@ -1,0 +1,371 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      font-family: var(--font-display, "Inter", sans-serif);
+      color: var(--color-ink, #f0eadf);
+    }
+    .mono {
+      font-family: "JetBrains Mono", monospace;
+      font-variant-numeric: tabular-nums;
+    }
+    .scene-shell {
+      position: absolute;
+      left: 112px;
+      top: 66px;
+      width: 1696px;
+      height: 948px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .top-nav {
+      width: 100%;
+      height: 76px;
+      background: #161922;
+      border: 2px solid #2e3646;
+      border-radius: 14px;
+      padding: 0 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand-cluster {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .brand-mark {
+      background: #2b2923;
+      border: 1px solid #6e6657;
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 18px;
+      letter-spacing: 0.04em;
+      padding: 10px 18px;
+      border-radius: 10px;
+    }
+    .brand-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: 0.02em;
+    }
+    .room-badge {
+      background: #182a45;
+      border: 1px solid #4a72a8;
+      color: #b8d4ff;
+      font-size: 15px;
+      font-weight: 800;
+      padding: 6px 14px;
+      border-radius: 8px;
+    }
+    .nav-pills {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #0b0d10;
+      border: 1px solid #2e3646;
+      padding: 6px;
+      border-radius: 10px;
+    }
+    .nav-pill {
+      padding: 8px 16px;
+      border-radius: 7px;
+      font-size: 14px;
+      font-weight: 700;
+      color: #d6d0c5;
+    }
+    .nav-pill.active {
+      background: #d0b986;
+      color: #14110b;
+      font-weight: 800;
+    }
+    .panel {
+      background: #1b1a17;
+      border: 2px solid #3b382f;
+      border-radius: 18px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+    .eyebrow {
+      color: #d0b986;
+      letter-spacing: 0.16em;
+      font-size: 15px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+    .lobby-grid {
+      width: 100%;
+      height: 848px;
+      display: grid;
+      grid-template-columns: 680px 1fr;
+      gap: 28px;
+    }
+    .lobby-left,
+    .lobby-right {
+      padding: 38px 42px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .section-title {
+      font-size: 38px;
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: -0.02em;
+      margin-top: 8px;
+    }
+    .choice-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .choice-box {
+      background: #14171f;
+      border: 2px solid #353f52;
+      border-radius: 12px;
+      padding: 20px;
+    }
+    .choice-box.active {
+      background: #332c20;
+      border-color: #d0b986;
+    }
+    .choice-title {
+      font-size: 20px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+    .choice-sub {
+      font-size: 15px;
+      font-weight: 600;
+      color: #d6d0c5;
+      margin-top: 6px;
+    }
+    .rule-strip {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .rule-well {
+      background: #0b0d10;
+      border: 2px solid #353f52;
+      border-radius: 12px;
+      padding: 18px 20px;
+    }
+    .rule-well-label {
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #d6d0c5;
+    }
+    .rule-well-val {
+      font-size: 24px;
+      font-weight: 800;
+      margin-top: 6px;
+      color: #ffffff;
+    }
+    .rule-well-val.emerald {
+      color: #34d399;
+    }
+    .panel-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 16px;
+      border-bottom: 2px solid #3b382f;
+    }
+    .owners-lobby-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+    .owner-lobby-card {
+      background: #12151c;
+      border: 2px solid #364154;
+      border-radius: 14px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .owner-tag {
+      display: inline-block;
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 5px 12px;
+      border-radius: 6px;
+      background: #1e293b;
+      color: #93c5fd;
+      align-self: flex-start;
+    }
+    .owner-name {
+      font-size: 24px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+    .owner-meta {
+      font-size: 17px;
+      font-weight: 700;
+      color: #34d399;
+    }
+    .cta-btn {
+      background: #d0b986;
+      color: #141008;
+      font-size: 22px;
+      font-weight: 900;
+      padding: 22px 32px;
+      border-radius: 12px;
+      text-align: center;
+      letter-spacing: 0.01em;
+    }
+  </style>
+  <div id="root" data-composition-id="scene-lobby" data-width="1920" data-height="1080">
+    <div id="lobby-shell" class="scene-shell">
+      <header class="top-nav">
+        <div class="brand-cluster">
+          <div class="brand-mark">BUILD &amp; WIN</div>
+          <div class="brand-title">PRIVATE FOOTBALL ROOMS</div>
+          <div class="room-badge mono">ROOM: FC-4092</div>
+        </div>
+        <div class="nav-pills">
+          <div class="nav-pill active">1. Lobby</div>
+          <div class="nav-pill">2. Live Auction (1/99)</div>
+          <div class="nav-pill">3. Squads (11+5)</div>
+          <div class="nav-pill">4. Semi-Finals &amp; Final</div>
+        </div>
+      </header>
+
+      <div class="lobby-grid">
+        <div id="lobby-left-panel" class="panel lobby-left">
+          <div>
+            <div class="eyebrow">01 · Private Match Lobby</div>
+            <h2 class="section-title">Create or join a room</h2>
+          </div>
+
+          <div class="choice-grid">
+            <div class="choice-box active">
+              <div class="choice-title">Player Auction PVP</div>
+              <div class="choice-sub">Bid for players together</div>
+            </div>
+            <div class="choice-box">
+              <div class="choice-title">Lineup Builder PVP</div>
+              <div class="choice-sub">Take turns choosing an XI</div>
+            </div>
+          </div>
+
+          <div class="choice-grid">
+            <div class="choice-box">
+              <div class="choice-title">2 players</div>
+              <div class="choice-sub">Direct championship match</div>
+            </div>
+            <div class="choice-box active">
+              <div class="choice-title">4 players</div>
+              <div class="choice-sub">Two semi-finals + final</div>
+            </div>
+          </div>
+
+          <div class="rule-strip">
+            <div class="rule-well">
+              <div class="rule-well-label">Room Code</div>
+              <div class="rule-well-val mono">FC-4092</div>
+            </div>
+            <div class="rule-well">
+              <div class="rule-well-label">Starting Budget Per Owner</div>
+              <div class="rule-well-val emerald mono">EUR 300.0M</div>
+            </div>
+          </div>
+        </div>
+
+        <div id="lobby-right-panel" class="panel lobby-right">
+          <div class="panel-top-row">
+            <div>
+              <div class="eyebrow">Multiplayer Sync Ready</div>
+              <h3 class="section-title" style="font-size: 32px;">4 Active Owners in Room</h3>
+            </div>
+            <div class="room-badge mono">16 PLAYERS REQUIRED</div>
+          </div>
+
+          <div class="owners-lobby-grid">
+            <div id="owner-card-1" class="owner-lobby-card">
+              <span class="owner-tag mono">OWNER #1 · HOST</span>
+              <div class="owner-name">Real Madrid CF</div>
+              <div class="owner-meta mono">Budget: EUR 300.0M · 0/16</div>
+            </div>
+            <div id="owner-card-2" class="owner-lobby-card">
+              <span class="owner-tag mono">OWNER #2 · JOINED</span>
+              <div class="owner-name">Man City Blue</div>
+              <div class="owner-meta mono">Budget: EUR 300.0M · 0/16</div>
+            </div>
+            <div id="owner-card-3" class="owner-lobby-card">
+              <span class="owner-tag mono">OWNER #3 · JOINED</span>
+              <div class="owner-name">North London XI</div>
+              <div class="owner-meta mono">Budget: EUR 300.0M · 0/16</div>
+            </div>
+            <div id="owner-card-4" class="owner-lobby-card">
+              <span class="owner-tag mono">OWNER #4 · JOINED</span>
+              <div class="owner-name">Bavaria FC</div>
+              <div class="owner-meta mono">Budget: EUR 300.0M · 0/16</div>
+            </div>
+          </div>
+
+          <div id="btn-launch-auction" class="cta-btn">
+            Start Auction Now →
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // beat-locked: 3.02s global (0.02s local)
+    tl.fromTo(
+      "#lobby-shell",
+      { opacity: 0, x: 40 },
+      { opacity: 1, x: 0, duration: 0.32, ease: "power4.out" },
+      0.0
+    );
+    // beat-grid: owner cards at 3.52s, 4.02s, 4.53s, 5.03s global (0.52s, 1.02s, 1.53s, 2.03s local)
+    tl.fromTo(
+      "#owner-card-1",
+      { opacity: 0, y: 14 },
+      { opacity: 1, y: 0, duration: 0.22, ease: "power3.out" },
+      0.52
+    );
+    tl.fromTo(
+      "#owner-card-2",
+      { opacity: 0, y: 14 },
+      { opacity: 1, y: 0, duration: 0.22, ease: "power3.out" },
+      1.02
+    );
+    tl.fromTo(
+      "#owner-card-3",
+      { opacity: 0, y: 14 },
+      { opacity: 1, y: 0, duration: 0.22, ease: "power3.out" },
+      1.53
+    );
+    tl.fromTo(
+      "#owner-card-4",
+      { opacity: 0, y: 14 },
+      { opacity: 1, y: 0, duration: 0.22, ease: "power3.out" },
+      2.03
+    );
+    tl.fromTo(
+      "#btn-launch-auction",
+      { scale: 1 },
+      { scale: 0.96, duration: 0.1, ease: "power2.in", yoyo: true, repeat: 1 },
+      3.2
+    );
+    tl.to(
+      "#lobby-shell",
+      { opacity: 0, x: -36, duration: 0.2, ease: "power3.in" },
+      3.78
+    );
+    window.__timelines = window.__timelines || {};
+    window.__timelines["scene-lobby"] = tl;
+  </script>
+</template>

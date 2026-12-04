@@ -11,6 +11,9 @@ import os
 import time
 import hmac
 import secrets
+import json
+import urllib.request
+import urllib.error
 from threading import Lock
 from functools import wraps
 from pathlib import Path
@@ -41,7 +44,8 @@ app.config.update(
     SESSION_COOKIE_HTTPONLY=True,
     SESSION_COOKIE_SECURE=COOKIE_SECURE,
     SESSION_COOKIE_SAMESITE="Lax",
-    MAX_CONTENT_LENGTH=16 * 1024,
+    # A room snapshot includes the full 99-player pool (about 30 KB initially).
+    MAX_CONTENT_LENGTH=1024 * 1024,
 )
 
 # This is intentionally small and process-local. It protects the prototype
@@ -57,6 +61,9 @@ login_attempts: dict[str, list[float]] = {}
 ROOM_TTL_SECONDS = 24 * 60 * 60
 room_store: dict[str, dict] = {}
 room_store_lock = Lock()
+ROOM_REDIS_URL = os.environ.get("UPSTASH_REDIS_REST_URL") or os.environ.get("KV_REST_API_URL")
+ROOM_REDIS_TOKEN = os.environ.get("UPSTASH_REDIS_REST_TOKEN") or os.environ.get("KV_REST_API_TOKEN")
+USE_REDIS_ROOMS = bool(os.environ.get("VERCEL")) or os.environ.get("ROOM_STORAGE") == "redis"
 
 
 def admin_required(view):
@@ -114,45 +121,183 @@ def prune_rooms() -> None:
         room_store.pop(code, None)
 
 
+def redis_room_key(code: str) -> str:
+    return "build-win:room:" + code
+
+
+def redis_command(command: list) -> object | None:
+    try:
+        req = urllib.request.Request(
+            ROOM_REDIS_URL,
+            data=json.dumps(command).encode("utf-8"),
+            headers={"Authorization": "Bearer " + ROOM_REDIS_TOKEN, "Content-Type": "application/json"},
+            method="POST",
+        )
+        with urllib.request.urlopen(req, timeout=3) as response:
+            body = json.loads(response.read().decode("utf-8"))
+            if body.get("error"):
+                raise RuntimeError("Room storage rejected the request")
+            return body.get("result")
+    except (OSError, ValueError, urllib.error.URLError) as exc:
+        raise RuntimeError("Room storage is unavailable") from exc
+
+
+@app.errorhandler(RuntimeError)
+def room_storage_error(error):
+    return jsonify({"error": str(error)}), 503
+
+
+def check_room_storage() -> None:
+    if USE_REDIS_ROOMS and (not ROOM_REDIS_URL or not ROOM_REDIS_TOKEN):
+        raise RuntimeError("Shared room storage is not configured")
+
+
+def get_room_record(code: str) -> dict | None:
+    check_room_storage()
+    if USE_REDIS_ROOMS:
+        result = redis_command(["GET", redis_room_key(code)])
+        if not result:
+            return None
+        try:
+            return json.loads(result)
+        except (TypeError, ValueError):
+            return None
+    with room_store_lock:
+        prune_rooms()
+        return room_store.get(code)
+
+
+def create_room_record(code: str, record: dict) -> bool:
+    check_room_storage()
+    record["updated_at"] = time.time()
+    if USE_REDIS_ROOMS:
+        result = redis_command(["SET", redis_room_key(code), json.dumps(record),
+                                "EX", ROOM_TTL_SECONDS, "NX"])
+        return result == "OK"
+    with room_store_lock:
+        prune_rooms()
+        if code in room_store:
+            return False
+        room_store[code] = record
+        return True
+
+
+def update_room_snapshot(code: str, payload: dict, expected_revision: int) -> tuple[int, dict | None]:
+    """Replace a snapshot only if it is based on the latest room revision."""
+    check_room_storage()
+    if USE_REDIS_ROOMS:
+        script = """
+        local raw = redis.call('GET', KEYS[1])
+        if not raw then return -1 end
+        local room = cjson.decode(raw)
+        if tonumber(room.revision or 0) ~= tonumber(ARGV[1]) then return 0 end
+        room.snapshot = cjson.decode(ARGV[2])
+        room.revision = tonumber(ARGV[1]) + 1
+        room.updated_at = tonumber(ARGV[3])
+        redis.call('SET', KEYS[1], cjson.encode(room), 'EX', tonumber(ARGV[4]))
+        return 1
+        """
+        result = redis_command(["EVAL", script, 1, redis_room_key(code), expected_revision,
+                                json.dumps(payload), time.time(), ROOM_TTL_SECONDS])
+        if result == -1:
+            return 404, None
+        if result != 1:
+            return 409, None
+        return 200, {"revision": expected_revision + 1}
+    with room_store_lock:
+        prune_rooms()
+        room = room_store.get(code)
+        if room is None:
+            return 404, None
+        if room.get("revision", 0) != expected_revision:
+            return 409, None
+        room["snapshot"] = payload
+        room["revision"] = expected_revision + 1
+        room["updated_at"] = time.time()
+        return 200, {"revision": room["revision"], "memberCount": len(room.get("members", []))}
+
+
+def claim_room_member(code: str) -> tuple[int, dict | None]:
+    """Claim one open owner slot without replacing a concurrent game update."""
+    check_room_storage()
+    if USE_REDIS_ROOMS:
+        script = """
+        local raw = redis.call('GET', KEYS[1])
+        if not raw then return 'MISSING' end
+        local room = cjson.decode(raw)
+        local members = room.members or {}
+        local claimed = {}
+        for _, member in ipairs(members) do claimed[tonumber(member)] = true end
+        local slot = nil
+        for i = 1, tonumber(room.snapshot.roomSize or 2) do
+            if not claimed[i] then slot = i; break end
+        end
+        if not slot then return 'FULL' end
+        table.insert(members, slot)
+        table.sort(members)
+        room.members = members
+        room.updated_at = tonumber(ARGV[1])
+        redis.call('SET', KEYS[1], cjson.encode(room), 'EX', tonumber(ARGV[2]))
+        return cjson.encode({snapshot=room.snapshot, ownerId=slot,
+                             memberCount=#members, revision=room.revision or 0})
+        """
+        result = redis_command(["EVAL", script, 1, redis_room_key(code), time.time(), ROOM_TTL_SECONDS])
+        if result == "MISSING":
+            return 404, None
+        if result == "FULL":
+            return 409, None
+        try:
+            return 200, json.loads(result)
+        except (TypeError, ValueError) as exc:
+            raise RuntimeError("Room storage returned an invalid response") from exc
+    with room_store_lock:
+        prune_rooms()
+        room = room_store.get(code)
+        if not room:
+            return 404, None
+        members = set(room.get("members", []))
+        available = [slot for slot in range(1, int(room["snapshot"].get("roomSize", 2)) + 1)
+                     if slot not in members]
+        if not available:
+            return 409, None
+        owner_id = available[0]
+        members.add(owner_id)
+        room["members"] = sorted(members)
+        room["updated_at"] = time.time()
+        return 200, {"snapshot": room["snapshot"], "ownerId": owner_id,
+                     "memberCount": len(members), "revision": room.get("revision", 0)}
+
+
 @app.post("/api/rooms")
 def create_room_api():
     payload = request.get_json(silent=True) or {}
     code = normalize_room_code(payload.get("roomCode"))
     if not code or len(code) > 32:
         return jsonify({"error": "Invalid room code"}), 400
-    with room_store_lock:
-        prune_rooms()
-        room_store[code] = {"snapshot": payload, "members": {1}, "updated_at": time.time()}
-    return jsonify({"snapshot": payload, "ownerId": 1, "memberCount": 1})
+    if not create_room_record(code, {"snapshot": payload, "members": [1], "revision": 0}):
+        return jsonify({"error": "Room code already exists. Create another room."}), 409
+    return jsonify({"snapshot": payload, "ownerId": 1, "memberCount": 1, "revision": 0})
 
 
 @app.post("/api/rooms/<code>/join")
 def join_room_api(code: str):
     code = normalize_room_code(code)
-    with room_store_lock:
-        prune_rooms()
-        room = room_store.get(code)
-        if not room:
-            return jsonify({"error": "Room not found"}), 404
-        available = [slot for slot in range(1, int(room["snapshot"].get("roomSize", 2)) + 1) if slot not in room["members"]]
-        if not available:
-            return jsonify({"error": "Room is full"}), 409
-        owner_id = available[0]
-        room["members"].add(owner_id)
-        room["updated_at"] = time.time()
-        return jsonify({"snapshot": room["snapshot"], "ownerId": owner_id, "memberCount": len(room["members"])})
+    status, result = claim_room_member(code)
+    if status == 404:
+        return jsonify({"error": "Room not found"}), 404
+    if status == 409:
+        return jsonify({"error": "Room is full"}), 409
+    return jsonify(result)
 
 
 @app.get("/api/rooms/<code>")
 def get_room_api(code: str):
     code = normalize_room_code(code)
-    with room_store_lock:
-        prune_rooms()
-        room = room_store.get(code)
-        if not room:
-            return jsonify({"error": "Room not found"}), 404
-        room["updated_at"] = time.time()
-        return jsonify({"snapshot": room["snapshot"], "memberCount": len(room["members"])})
+    room = get_room_record(code)
+    if not room:
+        return jsonify({"error": "Room not found"}), 404
+    return jsonify({"snapshot": room["snapshot"], "memberCount": len(room.get("members", [])),
+                    "revision": room.get("revision", 0)})
 
 
 @app.put("/api/rooms/<code>")
@@ -161,14 +306,16 @@ def update_room_api(code: str):
     payload = request.get_json(silent=True) or {}
     if normalize_room_code(payload.get("roomCode")) != code:
         return jsonify({"error": "Room code mismatch"}), 400
-    with room_store_lock:
-        prune_rooms()
-        room = room_store.get(code)
-        if not room:
-            return jsonify({"error": "Room not found"}), 404
-        room["snapshot"] = payload
-        room["updated_at"] = time.time()
-    return jsonify({"snapshot": payload, "memberCount": len(room["members"])})
+    try:
+        expected_revision = int(request.headers.get("X-Room-Revision", ""))
+    except ValueError:
+        return jsonify({"error": "Room revision required"}), 400
+    status, result = update_room_snapshot(code, payload, expected_revision)
+    if status == 404:
+        return jsonify({"error": "Room not found"}), 404
+    if status == 409:
+        return jsonify({"error": "Room changed on another device. Try again."}), 409
+    return jsonify(result)
 
 
 @app.route("/admin", methods=["GET", "POST"])

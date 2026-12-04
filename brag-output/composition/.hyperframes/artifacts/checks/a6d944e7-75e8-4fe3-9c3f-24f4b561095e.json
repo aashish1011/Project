@@ -1,0 +1,1962 @@
+{
+  "ok": false,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "filesScanned": 6
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 8,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "clip_media_fit",
+        "severity": "warning",
+        "message": "Audio \"sfx-hook\" is 0.19s but its slot (data-duration) is 0.30s — the slot is shortened to the media length when rendered. Set data-duration to ~0.19s if that isn't intended.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "20",
+          "data-width": "1920",
+          "data-height": "1080",
+          "data-motion-blur": "on"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1920,
+          "height": 1080
+        },
+        "time": 0
+      },
+      {
+        "code": "clip_media_fit",
+        "severity": "warning",
+        "message": "Audio \"sfx-lobby\" is 0.14s but its slot (data-duration) is 0.30s — the slot is shortened to the media length when rendered. Set data-duration to ~0.14s if that isn't intended.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "20",
+          "data-width": "1920",
+          "data-height": "1080",
+          "data-motion-blur": "on"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1920,
+          "height": 1080
+        },
+        "time": 0
+      },
+      {
+        "code": "clip_media_fit",
+        "severity": "warning",
+        "message": "Audio \"sfx-start-btn\" is 0.01s but its slot (data-duration) is 0.20s — the slot is shortened to the media length when rendered. Set data-duration to ~0.01s if that isn't intended.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "20",
+          "data-width": "1920",
+          "data-height": "1080",
+          "data-motion-blur": "on"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1920,
+          "height": 1080
+        },
+        "time": 0
+      },
+      {
+        "code": "clip_media_fit",
+        "severity": "warning",
+        "message": "Audio \"sfx-bid-1\" is 0.01s but its slot (data-duration) is 0.20s — the slot is shortened to the media length when rendered. Set data-duration to ~0.01s if that isn't intended.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "20",
+          "data-width": "1920",
+          "data-height": "1080",
+          "data-motion-blur": "on"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1920,
+          "height": 1080
+        },
+        "time": 0
+      },
+      {
+        "code": "clip_media_fit",
+        "severity": "warning",
+        "message": "Audio \"sfx-bid-2\" is 0.01s but its slot (data-duration) is 0.20s — the slot is shortened to the media length when rendered. Set data-duration to ~0.01s if that isn't intended.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "20",
+          "data-width": "1920",
+          "data-height": "1080",
+          "data-motion-blur": "on"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1920,
+          "height": 1080
+        },
+        "time": 0
+      },
+      {
+        "code": "clip_media_fit",
+        "severity": "warning",
+        "message": "Audio \"sfx-bid-3\" is 0.01s but its slot (data-duration) is 0.20s — the slot is shortened to the media length when rendered. Set data-duration to ~0.01s if that isn't intended.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "20",
+          "data-width": "1920",
+          "data-height": "1080",
+          "data-motion-blur": "on"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1920,
+          "height": 1080
+        },
+        "time": 0
+      },
+      {
+        "code": "clip_media_fit",
+        "severity": "warning",
+        "message": "Audio \"sfx-champion\" is 0.15s but its slot (data-duration) is 0.40s — the slot is shortened to the media length when rendered. Set data-duration to ~0.15s if that isn't intended.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "20",
+          "data-width": "1920",
+          "data-height": "1080",
+          "data-motion-blur": "on"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1920,
+          "height": 1080
+        },
+        "time": 0
+      },
+      {
+        "code": "clip_media_fit",
+        "severity": "warning",
+        "message": "Audio \"sfx-outro\" is 0.66s but its slot (data-duration) is 0.90s — the slot is shortened to the media length when rendered. Set data-duration to ~0.66s if that isn't intended.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "20",
+          "data-width": "1920",
+          "data-height": "1080",
+          "data-motion-blur": "on"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1920,
+          "height": 1080
+        },
+        "time": 0
+      }
+    ]
+  },
+  "layout": {
+    "ok": false,
+    "errorCount": 1,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "text_box_overflow",
+        "severity": "error",
+        "time": 12.222,
+        "selector": "#pitch-row-mid > div:nth-of-type(1) > span:nth-of-type(3)",
+        "message": "Text extends outside its nearest visual/container box.",
+        "rect": {
+          "left": 367.17,
+          "top": 543.66,
+          "right": 386.38,
+          "bottom": 564.66,
+          "width": 19.21,
+          "height": 21
+        },
+        "containerSelector": "#pitch-row-mid > div:nth-of-type(1)",
+        "text": "90",
+        "fixHint": "Text is 19px x 21px inside 164px x 49px and overflows by up to 6px; widen the container to at least ~170px, or allow wrapping with max-width/fitTextFontSize.",
+        "containerRect": {
+          "left": 216.66,
+          "top": 529.66,
+          "right": 380.66,
+          "bottom": 578.66,
+          "width": 164,
+          "height": 49
+        },
+        "overflow": {
+          "right": 5.72
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene-squads.html",
+        "bbox": {
+          "x": 367.17,
+          "y": 543.66,
+          "width": 19.21,
+          "height": 21
+        },
+        "firstSeen": 12.222,
+        "lastSeen": 16.667,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          12.222,
+          14.444,
+          16.667
+        ]
+      }
+    ],
+    "duration": 20,
+    "samples": [
+      1.111,
+      3.333,
+      5.556,
+      7.778,
+      10,
+      12.222,
+      14.444,
+      16.667,
+      18.889
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 1,
+    "truncated": false
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "samples": [
+      1.111,
+      5.556,
+      10,
+      14.444,
+      18.889
+    ],
+    "checked": 204,
+    "passed": 204
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 8,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "first_frame_empty",
+        "severity": "warning",
+        "message": "Frame 0 shows only the background, and the first frame is the thumbnail on social players: have the title or key image already on screen at 0 s instead of entering from nothing; see references/review.md.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"Create a private room, invite your players, and compete f...\" (20 words) is on screen 2.90 s (±0.01 s), under its 4.88 s floor: hold it about 0.5 s + 0.3 s a word (6.50 s here) before it leaves or changes; see references/motion.md.",
+        "text": "Create a private room, invite your players, and compete for the best squad in a live 10-second transfer draft.",
+        "selector": "#hook-sub",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene-hook.html",
+        "bbox": {
+          "x": 190,
+          "y": 477.56,
+          "width": 1046.56,
+          "height": 73.19
+        },
+        "time": 0.07,
+        "words": 20,
+        "seconds": 2.898,
+        "floorSeconds": 4.875
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 11 text elements stay under it for 0.5 s or more, the smallest \"Home\" at 14 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "Home",
+        "selector": "#hook-shell > header:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene-hook.html",
+        "bbox": {
+          "x": 1354.34,
+          "y": 99.19,
+          "width": 40.55,
+          "height": 17
+        },
+        "time": 0.125,
+        "times": [
+          0.125,
+          0.125,
+          0.125,
+          0.125,
+          0.125,
+          0.125,
+          0.125,
+          0.125,
+          0.5,
+          0.625,
+          0.75
+        ],
+        "fontPx": 13.99,
+        "floorPx": 28,
+        "seconds": 2.875,
+        "elements": [
+          {
+            "selector": "#hook-shell > header:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1)",
+            "text": "Home",
+            "fontPx": 13.99,
+            "time": 0.125,
+            "seconds": 2.875
+          },
+          {
+            "selector": "#hook-shell > header:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2)",
+            "text": "Create room",
+            "fontPx": 13.99,
+            "time": 0.125,
+            "seconds": 2.875
+          },
+          {
+            "selector": "#hook-shell > header:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(3)",
+            "text": "Join by ID",
+            "fontPx": 13.99,
+            "time": 0.125,
+            "seconds": 2.875
+          },
+          {
+            "selector": "#hook-shell > header:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(4)",
+            "text": "Players (99)",
+            "fontPx": 13.99,
+            "time": 0.125,
+            "seconds": 2.875
+          },
+          {
+            "selector": "#hook-shell > header:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(3)",
+            "text": "ROOM: FC-4092",
+            "fontPx": 14.99,
+            "time": 0.125,
+            "seconds": 2.875
+          },
+          {
+            "selector": "#hook-kicker",
+            "text": "Build your club. Own the moment.",
+            "fontPx": 14.99,
+            "time": 0.125,
+            "seconds": 2.875
+          },
+          {
+            "selector": "#hook-shell > header:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1)",
+            "text": "BUILD & WIN",
+            "fontPx": 17.99,
+            "time": 0.125,
+            "seconds": 2.875
+          },
+          {
+            "selector": "#hook-shell > header:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2)",
+            "text": "PRIVATE FOOTBALL ROOMS",
+            "fontPx": 17.99,
+            "time": 0.125,
+            "seconds": 2.875
+          },
+          {
+            "selector": "#hook-stat-1 > span:nth-of-type(2)",
+            "text": "Elite Players",
+            "fontPx": 17.99,
+            "time": 0.5,
+            "seconds": 2.5
+          },
+          {
+            "selector": "#hook-stat-2 > span:nth-of-type(2)",
+            "text": "Starting Budget",
+            "fontPx": 17.99,
+            "time": 0.625,
+            "seconds": 2.375
+          },
+          {
+            "selector": "#hook-stat-3 > span:nth-of-type(2)",
+            "text": "Bid Timer",
+            "fontPx": 17.99,
+            "time": 0.75,
+            "seconds": 2.25
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 35 text elements stay under it for 0.5 s or more, the smallest \"Room Code\" at 13 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "Room Code",
+        "selector": "div.rule-strip > div:nth-of-type(1) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene-lobby.html",
+        "bbox": {
+          "x": 184.14,
+          "y": 901,
+          "width": 90.21,
+          "height": 16
+        },
+        "time": 3.125,
+        "times": [
+          3.125,
+          3.125,
+          3.125,
+          3.125,
+          3.125,
+          3.125,
+          3.125,
+          3.125,
+          3.125,
+          3.125,
+          3.125,
+          3.125,
+          3.125,
+          3.125,
+          3.125,
+          3.125,
+          3.125,
+          3.125,
+          3.125,
+          3.125,
+          3.125,
+          3.125,
+          3.125,
+          3.625,
+          3.625,
+          3.625,
+          4.125,
+          4.125,
+          4.125,
+          4.625,
+          4.625,
+          4.625,
+          5.125,
+          5.125,
+          5.125
+        ],
+        "fontPx": 13,
+        "floorPx": 28,
+        "seconds": 3.875,
+        "elements": [
+          {
+            "selector": "div.rule-strip > div:nth-of-type(1) > div:nth-of-type(1)",
+            "text": "Room Code",
+            "fontPx": 13,
+            "time": 3.125,
+            "seconds": 3.875
+          },
+          {
+            "selector": "div.rule-strip > div:nth-of-type(2) > div:nth-of-type(1)",
+            "text": "Starting Budget Per Owner",
+            "fontPx": 13,
+            "time": 3.125,
+            "seconds": 3.875
+          },
+          {
+            "selector": "#owner-card-1 > span:nth-of-type(1)",
+            "text": "OWNER #1 · HOST",
+            "fontPx": 13,
+            "time": 3.625,
+            "seconds": 3.375
+          },
+          {
+            "selector": "#owner-card-2 > span:nth-of-type(1)",
+            "text": "OWNER #2 · JOINED",
+            "fontPx": 13,
+            "time": 4.125,
+            "seconds": 2.875
+          },
+          {
+            "selector": "#owner-card-3 > span:nth-of-type(1)",
+            "text": "OWNER #3 · JOINED",
+            "fontPx": 13,
+            "time": 4.625,
+            "seconds": 2.375
+          },
+          {
+            "selector": "#owner-card-4 > span:nth-of-type(1)",
+            "text": "OWNER #4 · JOINED",
+            "fontPx": 13,
+            "time": 5.125,
+            "seconds": 1.875
+          },
+          {
+            "selector": "#lobby-shell > header:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1)",
+            "text": "1. Lobby",
+            "fontPx": 14,
+            "time": 3.125,
+            "seconds": 3.875
+          },
+          {
+            "selector": "#lobby-shell > header:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2)",
+            "text": "2. Live Auction (1/99)",
+            "fontPx": 14,
+            "time": 3.125,
+            "seconds": 3.875
+          },
+          {
+            "selector": "#lobby-shell > header:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(3)",
+            "text": "3. Squads (11+5)",
+            "fontPx": 14,
+            "time": 3.125,
+            "seconds": 3.875
+          },
+          {
+            "selector": "#lobby-shell > header:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(4)",
+            "text": "4. Semi-Finals & Final",
+            "fontPx": 14,
+            "time": 3.125,
+            "seconds": 3.875
+          },
+          {
+            "selector": "#lobby-shell > header:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(3)",
+            "text": "ROOM: FC-4092",
+            "fontPx": 15,
+            "time": 3.125,
+            "seconds": 3.875
+          },
+          {
+            "selector": "#lobby-left-panel > div:nth-of-type(1) > div:nth-of-type(1)",
+            "text": "01 · Private Match Lobby",
+            "fontPx": 15,
+            "time": 3.125,
+            "seconds": 3.875
+          },
+          {
+            "selector": "#lobby-left-panel > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2)",
+            "text": "Bid for players together",
+            "fontPx": 15,
+            "time": 3.125,
+            "seconds": 3.875
+          },
+          {
+            "selector": "#lobby-left-panel > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2)",
+            "text": "Take turns choosing an XI",
+            "fontPx": 15,
+            "time": 3.125,
+            "seconds": 3.875
+          },
+          {
+            "selector": "#lobby-left-panel > div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(2)",
+            "text": "Direct championship match",
+            "fontPx": 15,
+            "time": 3.125,
+            "seconds": 3.875
+          },
+          {
+            "selector": "#lobby-left-panel > div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2)",
+            "text": "Two semi-finals + final",
+            "fontPx": 15,
+            "time": 3.125,
+            "seconds": 3.875
+          },
+          {
+            "selector": "#lobby-right-panel > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1)",
+            "text": "Multiplayer Sync Ready",
+            "fontPx": 15,
+            "time": 3.125,
+            "seconds": 3.875
+          },
+          {
+            "selector": "#lobby-right-panel > div:nth-of-type(1) > div:nth-of-type(2)",
+            "text": "16 PLAYERS REQUIRED",
+            "fontPx": 15,
+            "time": 3.125,
+            "seconds": 3.875
+          },
+          {
+            "selector": "#owner-card-1 > div:nth-of-type(2)",
+            "text": "Budget: EUR 300.0M · 0/16",
+            "fontPx": 17,
+            "time": 3.625,
+            "seconds": 3.375
+          },
+          {
+            "selector": "#owner-card-2 > div:nth-of-type(2)",
+            "text": "Budget: EUR 300.0M · 0/16",
+            "fontPx": 17,
+            "time": 4.125,
+            "seconds": 2.875
+          },
+          {
+            "selector": "#owner-card-3 > div:nth-of-type(2)",
+            "text": "Budget: EUR 300.0M · 0/16",
+            "fontPx": 17,
+            "time": 4.625,
+            "seconds": 2.375
+          },
+          {
+            "selector": "#owner-card-4 > div:nth-of-type(2)",
+            "text": "Budget: EUR 300.0M · 0/16",
+            "fontPx": 17,
+            "time": 5.125,
+            "seconds": 1.875
+          },
+          {
+            "selector": "#lobby-shell > header:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1)",
+            "text": "BUILD & WIN",
+            "fontPx": 18,
+            "time": 3.125,
+            "seconds": 3.875
+          },
+          {
+            "selector": "#lobby-shell > header:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2)",
+            "text": "PRIVATE FOOTBALL ROOMS",
+            "fontPx": 18,
+            "time": 3.125,
+            "seconds": 3.875
+          },
+          {
+            "selector": "#lobby-left-panel > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1)",
+            "text": "Player Auction PVP",
+            "fontPx": 20,
+            "time": 3.125,
+            "seconds": 3.875
+          },
+          {
+            "selector": "#lobby-left-panel > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1)",
+            "text": "Lineup Builder PVP",
+            "fontPx": 20,
+            "time": 3.125,
+            "seconds": 3.875
+          },
+          {
+            "selector": "#lobby-left-panel > div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(1)",
+            "text": "2 players",
+            "fontPx": 20,
+            "time": 3.125,
+            "seconds": 3.875
+          },
+          {
+            "selector": "#lobby-left-panel > div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(1)",
+            "text": "4 players",
+            "fontPx": 20,
+            "time": 3.125,
+            "seconds": 3.875
+          },
+          {
+            "selector": "#btn-launch-auction",
+            "text": "Start Auction Now →",
+            "fontPx": 21.97,
+            "time": 3.125,
+            "seconds": 3.875
+          },
+          {
+            "selector": "div.rule-strip > div:nth-of-type(1) > div:nth-of-type(2)",
+            "text": "FC-4092",
+            "fontPx": 24,
+            "time": 3.125,
+            "seconds": 3.875
+          },
+          {
+            "selector": "div.rule-well-val.emerald",
+            "text": "EUR 300.0M",
+            "fontPx": 24,
+            "time": 3.125,
+            "seconds": 3.875
+          },
+          {
+            "selector": "#owner-card-1 > div:nth-of-type(1)",
+            "text": "Real Madrid CF",
+            "fontPx": 24,
+            "time": 3.625,
+            "seconds": 3.375
+          },
+          {
+            "selector": "#owner-card-2 > div:nth-of-type(1)",
+            "text": "Man City Blue",
+            "fontPx": 24,
+            "time": 4.125,
+            "seconds": 2.875
+          },
+          {
+            "selector": "#owner-card-3 > div:nth-of-type(1)",
+            "text": "North London XI",
+            "fontPx": 24,
+            "time": 4.625,
+            "seconds": 2.375
+          },
+          {
+            "selector": "#owner-card-4 > div:nth-of-type(1)",
+            "text": "Bavaria FC",
+            "fontPx": 24,
+            "time": 5.125,
+            "seconds": 1.875
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 73 text elements stay under it for 0.5 s or more, the smallest \"SEC\" at 12 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "SEC",
+        "selector": "span.timer-unit.mono",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene-auction.html",
+        "bbox": {
+          "x": 1260.16,
+          "y": 244.01,
+          "width": 21.54,
+          "height": 15.95
+        },
+        "time": 7.125,
+        "times": [
+          7.125,
+          7.125,
+          7.125,
+          7.125,
+          7.125,
+          7.125,
+          7.125,
+          7.125,
+          7.125,
+          7.125,
+          7.125,
+          7.125,
+          7.125,
+          7.125,
+          7.125,
+          7.125,
+          7.125,
+          7.125,
+          7.125,
+          7.125,
+          7.125,
+          7.125,
+          7.125,
+          7.125,
+          7.125,
+          7.125,
+          7.125,
+          7.125,
+          7.125,
+          7.125,
+          7.125,
+          7.125,
+          7.125,
+          7.125,
+          7.125,
+          7.125,
+          7.125,
+          7.125,
+          7.125,
+          7.125,
+          7.125,
+          7.125,
+          7.125,
+          7.125,
+          7.125,
+          7.125,
+          7.125,
+          7.125,
+          7.125,
+          7.125,
+          7.125,
+          7.125,
+          7.125,
+          7.125,
+          7.125,
+          7.125,
+          7.125,
+          7.125,
+          7.125,
+          7.125,
+          7.125,
+          7.125,
+          7.125,
+          7.125,
+          7.125,
+          7.125,
+          7.125,
+          7.125,
+          7.125,
+          7.125,
+          7.125,
+          7.125,
+          7.125
+        ],
+        "fontPx": 11.96,
+        "floorPx": 28,
+        "seconds": 4.875,
+        "elements": [
+          {
+            "selector": "span.timer-unit.mono",
+            "text": "SEC",
+            "fontPx": 11.96,
+            "time": 7.125,
+            "seconds": 4.875
+          },
+          {
+            "selector": "span.fc-brand-tag",
+            "text": "EA SPORTS FC",
+            "fontPx": 12.64,
+            "time": 7.125,
+            "seconds": 4.875
+          },
+          {
+            "selector": "div.bid-readout > div:nth-of-type(2) > div:nth-of-type(1)",
+            "text": "Current Highest Bid",
+            "fontPx": 12.96,
+            "time": 7.125,
+            "seconds": 4.875
+          },
+          {
+            "selector": "div.scouting-title",
+            "text": "Transfer Desk Scouting Report",
+            "fontPx": 12.96,
+            "time": 7.125,
+            "seconds": 4.875
+          },
+          {
+            "selector": "#auction-shell > header:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1)",
+            "text": "1. Lobby",
+            "fontPx": 13.95,
+            "time": 7.125,
+            "seconds": 4.875
+          },
+          {
+            "selector": "#auction-shell > header:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2)",
+            "text": "2. Live Auction (1/99)",
+            "fontPx": 13.95,
+            "time": 7.125,
+            "seconds": 4.875
+          },
+          {
+            "selector": "#auction-shell > header:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(3)",
+            "text": "3. Squads (11+5)",
+            "fontPx": 13.95,
+            "time": 7.125,
+            "seconds": 4.875
+          },
+          {
+            "selector": "#auction-shell > header:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(4)",
+            "text": "4. Semi-Finals & Final",
+            "fontPx": 13.95,
+            "time": 7.125,
+            "seconds": 4.875
+          },
+          {
+            "selector": "#auction-shell > header:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(3)",
+            "text": "LOT #1 / 100 (RANDOM ORDER)",
+            "fontPx": 14.95,
+            "time": 7.125,
+            "seconds": 4.875
+          },
+          {
+            "selector": "div.state-pill.mono",
+            "text": "ACTIVE BIDDING",
+            "fontPx": 14.95,
+            "time": 7.125,
+            "seconds": 4.875
+          },
+          {
+            "selector": "div.scouting-copy",
+            "text": "EA SPORTS FC rating: 91 OVR, 96 Pace, 91 Shooting, and 92 Dribbling.",
+            "fontPx": 14.95,
+            "time": 7.125,
+            "seconds": 4.875
+          },
+          {
+            "selector": "div.fc-meta-stack.mono > span:nth-of-type(1)",
+            "text": "FRA · #9",
+            "fontPx": 15.56,
+            "time": 7.125,
+            "seconds": 4.875
+          },
+          {
+            "selector": "div.fc-meta-stack.mono > span:nth-of-type(2)",
+            "text": "Real Madrid",
+            "fontPx": 15.56,
+            "time": 7.125,
+            "seconds": 4.875
+          },
+          {
+            "selector": "span.fc-club-sub",
+            "text": "91 OVR STAR",
+            "fontPx": 15.56,
+            "time": 7.125,
+            "seconds": 4.875
+          },
+          {
+            "selector": "div.seq-bars > div:nth-of-type(1)",
+            "text": "10",
+            "fontPx": 15.95,
+            "time": 7.125,
+            "seconds": 4.875
+          },
+          {
+            "selector": "div.seq-bars > div:nth-of-type(2)",
+            "text": "9",
+            "fontPx": 15.95,
+            "time": 7.125,
+            "seconds": 4.875
+          },
+          {
+            "selector": "div.seq-bars > div:nth-of-type(3)",
+            "text": "8",
+            "fontPx": 15.95,
+            "time": 7.125,
+            "seconds": 4.875
+          },
+          {
+            "selector": "div.seq-bars > div:nth-of-type(4)",
+            "text": "7",
+            "fontPx": 15.95,
+            "time": 7.125,
+            "seconds": 4.875
+          },
+          {
+            "selector": "div.seq-bars > div:nth-of-type(5)",
+            "text": "6",
+            "fontPx": 15.95,
+            "time": 7.125,
+            "seconds": 4.875
+          },
+          {
+            "selector": "div.seq-bars > div:nth-of-type(6)",
+            "text": "5",
+            "fontPx": 15.95,
+            "time": 7.125,
+            "seconds": 4.875
+          },
+          {
+            "selector": "div.seq-bars > div:nth-of-type(7)",
+            "text": "4",
+            "fontPx": 15.95,
+            "time": 7.125,
+            "seconds": 4.875
+          },
+          {
+            "selector": "div.seq-bars > div:nth-of-type(8)",
+            "text": "3",
+            "fontPx": 15.95,
+            "time": 7.125,
+            "seconds": 4.875
+          },
+          {
+            "selector": "div.seq-bars > div:nth-of-type(9)",
+            "text": "2",
+            "fontPx": 15.95,
+            "time": 7.125,
+            "seconds": 4.875
+          },
+          {
+            "selector": "div.seq-bars > div:nth-of-type(10)",
+            "text": "1",
+            "fontPx": 15.95,
+            "time": 7.125,
+            "seconds": 4.875
+          },
+          {
+            "selector": "div.lot-header.mono > span:nth-of-type(1)",
+            "text": "LOT #1 · FISHER-YATES DRAW",
+            "fontPx": 15.95,
+            "time": 7.125,
+            "seconds": 4.875
+          },
+          {
+            "selector": "div.lot-header.mono > span:nth-of-type(2)",
+            "text": "Base: EUR 20.0M",
+            "fontPx": 15.95,
+            "time": 7.125,
+            "seconds": 4.875
+          },
+          {
+            "selector": "#console-1 > div:nth-of-type(2) > div:nth-of-type(1)",
+            "text": "+1M",
+            "fontPx": 15.95,
+            "time": 7.125,
+            "seconds": 4.875
+          },
+          {
+            "selector": "#console-1 > div:nth-of-type(2) > div:nth-of-type(2)",
+            "text": "+2M",
+            "fontPx": 15.95,
+            "time": 7.125,
+            "seconds": 4.875
+          },
+          {
+            "selector": "#console-1 > div:nth-of-type(2) > div:nth-of-type(3)",
+            "text": "+5M",
+            "fontPx": 15.95,
+            "time": 7.125,
+            "seconds": 4.875
+          },
+          {
+            "selector": "#console-1 > div:nth-of-type(2) > div:nth-of-type(4)",
+            "text": "+10M",
+            "fontPx": 15.95,
+            "time": 7.125,
+            "seconds": 4.875
+          },
+          {
+            "selector": "#console-2 > div:nth-of-type(2) > div:nth-of-type(1)",
+            "text": "+1M",
+            "fontPx": 15.95,
+            "time": 7.125,
+            "seconds": 4.875
+          },
+          {
+            "selector": "#console-2 > div:nth-of-type(2) > div:nth-of-type(2)",
+            "text": "+2M",
+            "fontPx": 15.95,
+            "time": 7.125,
+            "seconds": 4.875
+          },
+          {
+            "selector": "#console-2 > div:nth-of-type(2) > div:nth-of-type(3)",
+            "text": "+5M",
+            "fontPx": 15.95,
+            "time": 7.125,
+            "seconds": 4.875
+          },
+          {
+            "selector": "#console-2 > div:nth-of-type(2) > div:nth-of-type(4)",
+            "text": "+10M",
+            "fontPx": 15.95,
+            "time": 7.125,
+            "seconds": 4.875
+          },
+          {
+            "selector": "#console-3 > div:nth-of-type(2) > div:nth-of-type(1)",
+            "text": "+1M",
+            "fontPx": 15.95,
+            "time": 7.125,
+            "seconds": 4.875
+          },
+          {
+            "selector": "#console-3 > div:nth-of-type(2) > div:nth-of-type(2)",
+            "text": "+2M",
+            "fontPx": 15.95,
+            "time": 7.125,
+            "seconds": 4.875
+          },
+          {
+            "selector": "#console-3 > div:nth-of-type(2) > div:nth-of-type(3)",
+            "text": "+5M",
+            "fontPx": 15.95,
+            "time": 7.125,
+            "seconds": 4.875
+          },
+          {
+            "selector": "#console-3 > div:nth-of-type(2) > div:nth-of-type(4)",
+            "text": "+10M",
+            "fontPx": 15.95,
+            "time": 7.125,
+            "seconds": 4.875
+          },
+          {
+            "selector": "#console-4 > div:nth-of-type(2) > div:nth-of-type(1)",
+            "text": "+1M",
+            "fontPx": 15.95,
+            "time": 7.125,
+            "seconds": 4.875
+          },
+          {
+            "selector": "#console-4 > div:nth-of-type(2) > div:nth-of-type(2)",
+            "text": "+2M",
+            "fontPx": 15.95,
+            "time": 7.125,
+            "seconds": 4.875
+          },
+          {
+            "selector": "#console-4 > div:nth-of-type(2) > div:nth-of-type(3)",
+            "text": "+5M",
+            "fontPx": 15.95,
+            "time": 7.125,
+            "seconds": 4.875
+          },
+          {
+            "selector": "#console-4 > div:nth-of-type(2) > div:nth-of-type(4)",
+            "text": "+10M",
+            "fontPx": 15.95,
+            "time": 7.125,
+            "seconds": 4.875
+          },
+          {
+            "selector": "div.fc-stats-grid.mono > div:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "PAC",
+            "fontPx": 16.53,
+            "time": 7.125,
+            "seconds": 4.875
+          },
+          {
+            "selector": "div.fc-stats-grid.mono > div:nth-of-type(1) > span:nth-of-type(2)",
+            "text": "96",
+            "fontPx": 16.53,
+            "time": 7.125,
+            "seconds": 4.875
+          },
+          {
+            "selector": "div.fc-stats-grid.mono > div:nth-of-type(2) > span:nth-of-type(1)",
+            "text": "DRI",
+            "fontPx": 16.53,
+            "time": 7.125,
+            "seconds": 4.875
+          },
+          {
+            "selector": "div.fc-stats-grid.mono > div:nth-of-type(2) > span:nth-of-type(2)",
+            "text": "92",
+            "fontPx": 16.53,
+            "time": 7.125,
+            "seconds": 4.875
+          },
+          {
+            "selector": "div.fc-stats-grid.mono > div:nth-of-type(3) > span:nth-of-type(1)",
+            "text": "SHO",
+            "fontPx": 16.53,
+            "time": 7.125,
+            "seconds": 4.875
+          },
+          {
+            "selector": "div.fc-stats-grid.mono > div:nth-of-type(3) > span:nth-of-type(2)",
+            "text": "91",
+            "fontPx": 16.53,
+            "time": 7.125,
+            "seconds": 4.875
+          },
+          {
+            "selector": "div.fc-stats-grid.mono > div:nth-of-type(4) > span:nth-of-type(1)",
+            "text": "DEF",
+            "fontPx": 16.53,
+            "time": 7.125,
+            "seconds": 4.875
+          },
+          {
+            "selector": "div.fc-stats-grid.mono > div:nth-of-type(4) > span:nth-of-type(2)",
+            "text": "29",
+            "fontPx": 16.53,
+            "time": 7.125,
+            "seconds": 4.875
+          },
+          {
+            "selector": "div.fc-stats-grid.mono > div:nth-of-type(5) > span:nth-of-type(1)",
+            "text": "PAS",
+            "fontPx": 16.53,
+            "time": 7.125,
+            "seconds": 4.875
+          },
+          {
+            "selector": "div.fc-stats-grid.mono > div:nth-of-type(5) > span:nth-of-type(2)",
+            "text": "80",
+            "fontPx": 16.53,
+            "time": 7.125,
+            "seconds": 4.875
+          },
+          {
+            "selector": "div.fc-stats-grid.mono > div:nth-of-type(6) > span:nth-of-type(1)",
+            "text": "PHY",
+            "fontPx": 16.53,
+            "time": 7.125,
+            "seconds": 4.875
+          },
+          {
+            "selector": "div.fc-stats-grid.mono > div:nth-of-type(6) > span:nth-of-type(2)",
+            "text": "76",
+            "fontPx": 16.53,
+            "time": 7.125,
+            "seconds": 4.875
+          },
+          {
+            "selector": "span.sold-tag.mono",
+            "text": "SOLD · LOT #1",
+            "fontPx": 16.86,
+            "time": 7.125,
+            "seconds": 4.875
+          },
+          {
+            "selector": "#auction-shell > header:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1)",
+            "text": "BUILD & WIN",
+            "fontPx": 17.94,
+            "time": 7.125,
+            "seconds": 4.875
+          },
+          {
+            "selector": "#auction-shell > header:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2)",
+            "text": "02 · LIVE TRANSFER AUCTION",
+            "fontPx": 17.94,
+            "time": 7.125,
+            "seconds": 4.875
+          },
+          {
+            "selector": "#console-1 > div:nth-of-type(1) > span:nth-of-type(2)",
+            "text": "EUR 235.0M Left",
+            "fontPx": 17.94,
+            "time": 7.125,
+            "seconds": 4.875
+          },
+          {
+            "selector": "#console-1 > div:nth-of-type(3)",
+            "text": "LEADING BID · EUR 65.0M",
+            "fontPx": 17.94,
+            "time": 7.125,
+            "seconds": 4.875
+          },
+          {
+            "selector": "#console-2 > div:nth-of-type(1) > span:nth-of-type(2)",
+            "text": "EUR 300.0M Left",
+            "fontPx": 17.94,
+            "time": 7.125,
+            "seconds": 4.875
+          },
+          {
+            "selector": "#console-2 > div:nth-of-type(3)",
+            "text": "BID EUR 70.0M",
+            "fontPx": 17.94,
+            "time": 7.125,
+            "seconds": 4.875
+          },
+          {
+            "selector": "#console-3 > div:nth-of-type(1) > span:nth-of-type(2)",
+            "text": "EUR 300.0M Left",
+            "fontPx": 17.94,
+            "time": 7.125,
+            "seconds": 4.875
+          },
+          {
+            "selector": "#console-3 > div:nth-of-type(3)",
+            "text": "BID EUR 70.0M",
+            "fontPx": 17.94,
+            "time": 7.125,
+            "seconds": 4.875
+          },
+          {
+            "selector": "#console-4 > div:nth-of-type(1) > span:nth-of-type(2)",
+            "text": "EUR 300.0M Left",
+            "fontPx": 17.94,
+            "time": 7.125,
+            "seconds": 4.875
+          },
+          {
+            "selector": "#console-4 > div:nth-of-type(3)",
+            "text": "BID EUR 70.0M",
+            "fontPx": 17.94,
+            "time": 7.125,
+            "seconds": 4.875
+          },
+          {
+            "selector": "span.fc-pos-badge.mono",
+            "text": "ST",
+            "fontPx": 19.45,
+            "time": 7.125,
+            "seconds": 4.875
+          },
+          {
+            "selector": "#bid-owner-text",
+            "text": "Leading: Real Madrid CF",
+            "fontPx": 19.93,
+            "time": 7.125,
+            "seconds": 4.875
+          },
+          {
+            "selector": "span.sold-text",
+            "text": "Kylian Mbappe (91 ST) signed by Real Madrid CF",
+            "fontPx": 20.61,
+            "time": 7.125,
+            "seconds": 4.875
+          },
+          {
+            "selector": "#console-1 > div:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "Real Madrid CF",
+            "fontPx": 21.93,
+            "time": 7.125,
+            "seconds": 4.875
+          },
+          {
+            "selector": "#console-2 > div:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "Man City Blue",
+            "fontPx": 21.93,
+            "time": 7.125,
+            "seconds": 4.875
+          },
+          {
+            "selector": "#console-3 > div:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "North London XI",
+            "fontPx": 21.93,
+            "time": 7.125,
+            "seconds": 4.875
+          },
+          {
+            "selector": "#console-4 > div:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "Bavaria FC",
+            "fontPx": 21.93,
+            "time": 7.125,
+            "seconds": 4.875
+          },
+          {
+            "selector": "div.fc-player-name",
+            "text": "Kylian Mbappe",
+            "fontPx": 25.29,
+            "time": 7.125,
+            "seconds": 4.875
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 54 text elements stay under it for 0.5 s or more, the smallest \"LW\" at 13 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "LW",
+        "selector": "#pitch-row-fwd > div:nth-of-type(1) > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene-squads.html",
+        "bbox": {
+          "x": 237.66,
+          "y": 355.91,
+          "width": 15.61,
+          "height": 17
+        },
+        "time": 12.125,
+        "times": [
+          12.125,
+          12.125,
+          12.125,
+          12.125,
+          12.125,
+          12.125,
+          12.125,
+          12.125,
+          12.125,
+          12.125,
+          12.125,
+          12.125,
+          12.125,
+          12.125,
+          12.125,
+          12.125,
+          12.125,
+          12.125,
+          12.125,
+          12.125,
+          12.125,
+          12.125,
+          12.125,
+          12.125,
+          12.125,
+          12.125,
+          12.125,
+          12.125,
+          12.125,
+          12.125,
+          12.125,
+          12.125,
+          12.125,
+          12.125,
+          12.125,
+          12.125,
+          12.125,
+          12.125,
+          12.125,
+          12.125,
+          12.125,
+          12.125,
+          12.125,
+          12.125,
+          12.125,
+          12.125,
+          12.125,
+          12.125,
+          12.125,
+          12.125,
+          12.125,
+          12.125,
+          12.125,
+          12.125
+        ],
+        "fontPx": 12.99,
+        "floorPx": 28,
+        "seconds": 4.875,
+        "elements": [
+          {
+            "selector": "#pitch-row-fwd > div:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "LW",
+            "fontPx": 12.99,
+            "time": 12.125,
+            "seconds": 4.875
+          },
+          {
+            "selector": "#pitch-row-fwd > div:nth-of-type(2) > span:nth-of-type(1)",
+            "text": "ST",
+            "fontPx": 12.99,
+            "time": 12.125,
+            "seconds": 4.875
+          },
+          {
+            "selector": "#pitch-row-fwd > div:nth-of-type(3) > span:nth-of-type(1)",
+            "text": "RW",
+            "fontPx": 12.99,
+            "time": 12.125,
+            "seconds": 4.875
+          },
+          {
+            "selector": "#pitch-row-mid > div:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "CAM",
+            "fontPx": 12.99,
+            "time": 12.125,
+            "seconds": 4.875
+          },
+          {
+            "selector": "#pitch-row-mid > div:nth-of-type(2) > span:nth-of-type(1)",
+            "text": "CDM",
+            "fontPx": 12.99,
+            "time": 12.125,
+            "seconds": 4.875
+          },
+          {
+            "selector": "#pitch-row-mid > div:nth-of-type(3) > span:nth-of-type(1)",
+            "text": "CM",
+            "fontPx": 12.99,
+            "time": 12.125,
+            "seconds": 4.875
+          },
+          {
+            "selector": "#pitch-row-def > div:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "LB",
+            "fontPx": 12.99,
+            "time": 12.125,
+            "seconds": 4.875
+          },
+          {
+            "selector": "#pitch-row-def > div:nth-of-type(2) > span:nth-of-type(1)",
+            "text": "CB",
+            "fontPx": 12.99,
+            "time": 12.125,
+            "seconds": 4.875
+          },
+          {
+            "selector": "#pitch-row-def > div:nth-of-type(3) > span:nth-of-type(1)",
+            "text": "CB",
+            "fontPx": 12.99,
+            "time": 12.125,
+            "seconds": 4.875
+          },
+          {
+            "selector": "#pitch-row-def > div:nth-of-type(4) > span:nth-of-type(1)",
+            "text": "RB",
+            "fontPx": 12.99,
+            "time": 12.125,
+            "seconds": 4.875
+          },
+          {
+            "selector": "#pitch-row-gk > div:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "GK",
+            "fontPx": 12.99,
+            "time": 12.125,
+            "seconds": 4.875
+          },
+          {
+            "selector": "#squads-shell > header:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1)",
+            "text": "1. Lobby",
+            "fontPx": 13.99,
+            "time": 12.125,
+            "seconds": 4.875
+          },
+          {
+            "selector": "#squads-shell > header:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2)",
+            "text": "2. Live Auction",
+            "fontPx": 13.99,
+            "time": 12.125,
+            "seconds": 4.875
+          },
+          {
+            "selector": "#squads-shell > header:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(3)",
+            "text": "3. Squads (11+5)",
+            "fontPx": 13.99,
+            "time": 12.125,
+            "seconds": 4.875
+          },
+          {
+            "selector": "#squads-shell > header:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(4)",
+            "text": "4. Semi-Finals & Final",
+            "fontPx": 13.99,
+            "time": 12.125,
+            "seconds": 4.875
+          },
+          {
+            "selector": "#sf-stage-card > div:nth-of-type(1)",
+            "text": "Semi-Finals Simulation",
+            "fontPx": 13.99,
+            "time": 12.125,
+            "seconds": 4.875
+          },
+          {
+            "selector": "#final-stage-card > div:nth-of-type(1)",
+            "text": "Grand Final Prediction · Win Prob 58%",
+            "fontPx": 13.99,
+            "time": 12.125,
+            "seconds": 4.875
+          },
+          {
+            "selector": "div.champ-label",
+            "text": "Build & Win Room Champion",
+            "fontPx": 14.1,
+            "time": 12.125,
+            "seconds": 4.875
+          },
+          {
+            "selector": "#squads-shell > header:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(3)",
+            "text": "4-3-3 ATTACK · AVG OVR 89.4",
+            "fontPx": 14.99,
+            "time": 12.125,
+            "seconds": 4.875
+          },
+          {
+            "selector": "#pitch-panel-box > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1)",
+            "text": "Build Your 11 · Position-Adjusted Ratings",
+            "fontPx": 14.99,
+            "time": 12.125,
+            "seconds": 4.875
+          },
+          {
+            "selector": "#pitch-row-fwd > div:nth-of-type(1) > span:nth-of-type(2)",
+            "text": "Vini Jr.",
+            "fontPx": 14.99,
+            "time": 12.125,
+            "seconds": 4.875
+          },
+          {
+            "selector": "#pitch-row-fwd > div:nth-of-type(2) > span:nth-of-type(2)",
+            "text": "Mbappe",
+            "fontPx": 14.99,
+            "time": 12.125,
+            "seconds": 4.875
+          },
+          {
+            "selector": "#pitch-row-fwd > div:nth-of-type(3) > span:nth-of-type(2)",
+            "text": "Salah",
+            "fontPx": 14.99,
+            "time": 12.125,
+            "seconds": 4.875
+          },
+          {
+            "selector": "#pitch-row-mid > div:nth-of-type(1) > span:nth-of-type(2)",
+            "text": "Bellingham",
+            "fontPx": 14.99,
+            "time": 12.125,
+            "seconds": 4.875
+          },
+          {
+            "selector": "#pitch-row-mid > div:nth-of-type(2) > span:nth-of-type(2)",
+            "text": "Rodri",
+            "fontPx": 14.99,
+            "time": 12.125,
+            "seconds": 4.875
+          },
+          {
+            "selector": "#pitch-row-mid > div:nth-of-type(3) > span:nth-of-type(2)",
+            "text": "De Bruyne",
+            "fontPx": 14.99,
+            "time": 12.125,
+            "seconds": 4.875
+          },
+          {
+            "selector": "#pitch-row-def > div:nth-of-type(1) > span:nth-of-type(2)",
+            "text": "Theo H.",
+            "fontPx": 14.99,
+            "time": 12.125,
+            "seconds": 4.875
+          },
+          {
+            "selector": "#pitch-row-def > div:nth-of-type(2) > span:nth-of-type(2)",
+            "text": "Van Dijk",
+            "fontPx": 14.99,
+            "time": 12.125,
+            "seconds": 4.875
+          },
+          {
+            "selector": "#pitch-row-def > div:nth-of-type(3) > span:nth-of-type(2)",
+            "text": "Saliba",
+            "fontPx": 14.99,
+            "time": 12.125,
+            "seconds": 4.875
+          },
+          {
+            "selector": "#pitch-row-def > div:nth-of-type(4) > span:nth-of-type(2)",
+            "text": "Hakimi",
+            "fontPx": 14.99,
+            "time": 12.125,
+            "seconds": 4.875
+          },
+          {
+            "selector": "#pitch-row-gk > div:nth-of-type(1) > span:nth-of-type(2)",
+            "text": "Alisson",
+            "fontPx": 14.99,
+            "time": 12.125,
+            "seconds": 4.875
+          },
+          {
+            "selector": "#bracket-panel-box > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1)",
+            "text": "Attack · Midfield · Defense · GK · Chemistry",
+            "fontPx": 14.99,
+            "time": 12.125,
+            "seconds": 4.875
+          },
+          {
+            "selector": "#bracket-panel-box > div:nth-of-type(1) > div:nth-of-type(2)",
+            "text": "SIMULATED",
+            "fontPx": 14.99,
+            "time": 12.125,
+            "seconds": 4.875
+          },
+          {
+            "selector": "div.xi-badge.mono",
+            "text": "XI: 11/11 | Extras: 5/5",
+            "fontPx": 15.99,
+            "time": 12.125,
+            "seconds": 4.875
+          },
+          {
+            "selector": "#pitch-row-fwd > div:nth-of-type(1) > span:nth-of-type(3)",
+            "text": "89",
+            "fontPx": 15.99,
+            "time": 12.125,
+            "seconds": 4.875
+          },
+          {
+            "selector": "#pitch-row-fwd > div:nth-of-type(2) > span:nth-of-type(3)",
+            "text": "91",
+            "fontPx": 15.99,
+            "time": 12.125,
+            "seconds": 4.875
+          },
+          {
+            "selector": "#pitch-row-fwd > div:nth-of-type(3) > span:nth-of-type(3)",
+            "text": "89",
+            "fontPx": 15.99,
+            "time": 12.125,
+            "seconds": 4.875
+          },
+          {
+            "selector": "#pitch-row-mid > div:nth-of-type(1) > span:nth-of-type(3)",
+            "text": "90",
+            "fontPx": 15.99,
+            "time": 12.125,
+            "seconds": 4.875
+          },
+          {
+            "selector": "#pitch-row-mid > div:nth-of-type(2) > span:nth-of-type(3)",
+            "text": "91",
+            "fontPx": 15.99,
+            "time": 12.125,
+            "seconds": 4.875
+          },
+          {
+            "selector": "#pitch-row-mid > div:nth-of-type(3) > span:nth-of-type(3)",
+            "text": "90",
+            "fontPx": 15.99,
+            "time": 12.125,
+            "seconds": 4.875
+          },
+          {
+            "selector": "#pitch-row-def > div:nth-of-type(1) > span:nth-of-type(3)",
+            "text": "87",
+            "fontPx": 15.99,
+            "time": 12.125,
+            "seconds": 4.875
+          },
+          {
+            "selector": "#pitch-row-def > div:nth-of-type(2) > span:nth-of-type(3)",
+            "text": "89",
+            "fontPx": 15.99,
+            "time": 12.125,
+            "seconds": 4.875
+          },
+          {
+            "selector": "#pitch-row-def > div:nth-of-type(3) > span:nth-of-type(3)",
+            "text": "87",
+            "fontPx": 15.99,
+            "time": 12.125,
+            "seconds": 4.875
+          },
+          {
+            "selector": "#pitch-row-def > div:nth-of-type(4) > span:nth-of-type(3)",
+            "text": "86",
+            "fontPx": 15.99,
+            "time": 12.125,
+            "seconds": 4.875
+          },
+          {
+            "selector": "#pitch-row-gk > div:nth-of-type(1) > span:nth-of-type(3)",
+            "text": "89",
+            "fontPx": 15.99,
+            "time": 12.125,
+            "seconds": 4.875
+          },
+          {
+            "selector": "#squads-shell > header:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1)",
+            "text": "BUILD & WIN",
+            "fontPx": 17.99,
+            "time": 12.125,
+            "seconds": 4.875
+          },
+          {
+            "selector": "#squads-shell > header:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2)",
+            "text": "03 · SQUAD XI & KNOCKOUT PREDICTOR",
+            "fontPx": 17.99,
+            "time": 12.125,
+            "seconds": 4.875
+          },
+          {
+            "selector": "#sf-stage-card > div:nth-of-type(2) > span:nth-of-type(1)",
+            "text": "Real Madrid CF (89.4) vs North London XI (87.8)",
+            "fontPx": 17.99,
+            "time": 12.125,
+            "seconds": 4.875
+          },
+          {
+            "selector": "#sf-stage-card > div:nth-of-type(2) > span:nth-of-type(2)",
+            "text": "2 – 1",
+            "fontPx": 17.99,
+            "time": 12.125,
+            "seconds": 4.875
+          },
+          {
+            "selector": "#sf-stage-card > div:nth-of-type(3) > span:nth-of-type(1)",
+            "text": "Man City Blue (88.9) vs Bavaria FC (87.5)",
+            "fontPx": 17.99,
+            "time": 12.125,
+            "seconds": 4.875
+          },
+          {
+            "selector": "#sf-stage-card > div:nth-of-type(3) > span:nth-of-type(2)",
+            "text": "3 – 1",
+            "fontPx": 17.99,
+            "time": 12.125,
+            "seconds": 4.875
+          },
+          {
+            "selector": "#final-stage-card > div:nth-of-type(2) > span:nth-of-type(1)",
+            "text": "Real Madrid CF vs Man City Blue",
+            "fontPx": 17.99,
+            "time": 12.125,
+            "seconds": 4.875
+          },
+          {
+            "selector": "#final-stage-card > div:nth-of-type(2) > span:nth-of-type(2)",
+            "text": "2 – 0",
+            "fontPx": 17.99,
+            "time": 12.125,
+            "seconds": 4.875
+          },
+          {
+            "selector": "div.champ-prob.mono",
+            "text": "CHAMPION · 89.4 OVR",
+            "fontPx": 18.8,
+            "time": 12.125,
+            "seconds": 4.875
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "The film's last line \"Private football rooms for competitive friends — from the...\" (16 words) is on screen 2.93 s (±0.01 s), under the 3.97 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
+        "text": "Private football rooms for competitive friends — from the opening €300M bid to the Grand Final simulation.",
+        "selector": "#outro-card-box > div:nth-of-type(1) > p:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene-outro.html",
+        "bbox": {
+          "x": 202.19,
+          "y": 402.28,
+          "width": 1025.83,
+          "height": 72.77999999999997
+        },
+        "time": 17.07,
+        "words": 16,
+        "seconds": 2.934,
+        "floorSeconds": 3.975
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 11 text elements stay under it for 0.5 s or more, the smallest \"Create a room\" at 14 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "Create a room",
+        "selector": "#outro-shell > header:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene-outro.html",
+        "bbox": {
+          "x": 1495.4,
+          "y": 97.94,
+          "width": 95.95,
+          "height": 16.91
+        },
+        "time": 17.125,
+        "times": [
+          17.125,
+          17.125,
+          17.125,
+          17.125,
+          17.125,
+          17.125,
+          17.125,
+          17.125,
+          17.125,
+          17.125,
+          17.125
+        ],
+        "fontPx": 13.92,
+        "floorPx": 28,
+        "seconds": 2.875,
+        "elements": [
+          {
+            "selector": "#outro-shell > header:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1)",
+            "text": "Create a room",
+            "fontPx": 13.92,
+            "time": 17.125,
+            "seconds": 2.875
+          },
+          {
+            "selector": "#outro-shell > header:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2)",
+            "text": "Join with room ID",
+            "fontPx": 13.92,
+            "time": 17.125,
+            "seconds": 2.875
+          },
+          {
+            "selector": "#outro-shell > header:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(3)",
+            "text": "2 OR 4 PLAYERS · LIVE DRAFT",
+            "fontPx": 14.92,
+            "time": 17.125,
+            "seconds": 2.875
+          },
+          {
+            "selector": "#outro-shell > header:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1)",
+            "text": "BUILD & WIN",
+            "fontPx": 17.9,
+            "time": 17.125,
+            "seconds": 2.875
+          },
+          {
+            "selector": "#outro-shell > header:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2)",
+            "text": "PRIVATE FOOTBALL ROOMS",
+            "fontPx": 17.9,
+            "time": 17.125,
+            "seconds": 2.875
+          },
+          {
+            "selector": "#outro-card-box > div:nth-of-type(1) > div:nth-of-type(1)",
+            "text": "Three clear steps. One champion.",
+            "fontPx": 19.89,
+            "time": 17.125,
+            "seconds": 2.875
+          },
+          {
+            "selector": "div.outro-specs.mono > span:nth-of-type(1)",
+            "text": "99 ELITE PLAYERS",
+            "fontPx": 21.88,
+            "time": 17.125,
+            "seconds": 2.875
+          },
+          {
+            "selector": "div.outro-specs.mono > span:nth-of-type(3)",
+            "text": "€300M BUDGET",
+            "fontPx": 21.88,
+            "time": 17.125,
+            "seconds": 2.875
+          },
+          {
+            "selector": "div.outro-specs.mono > span:nth-of-type(5)",
+            "text": "10S BID TIMER",
+            "fontPx": 21.88,
+            "time": 17.125,
+            "seconds": 2.875
+          },
+          {
+            "selector": "div.outro-specs.mono > span:nth-of-type(7)",
+            "text": "11+5 SQUADS",
+            "fontPx": 21.88,
+            "time": 17.125,
+            "seconds": 2.875
+          },
+          {
+            "selector": "div.outro-cta",
+            "text": "Create a room →",
+            "fontPx": 23.87,
+            "time": 17.125,
+            "seconds": 2.875
+          }
+        ]
+      }
+    ],
+    "enabled": true,
+    "step": 0.125,
+    "samples": 160
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  }
+}

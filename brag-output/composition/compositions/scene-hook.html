@@ -1,0 +1,235 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      font-family: var(--font-display, "Inter", sans-serif);
+      color: var(--color-ink, #f0eadf);
+    }
+    .mono {
+      font-family: "JetBrains Mono", monospace;
+      font-variant-numeric: tabular-nums;
+    }
+    .scene-shell {
+      position: absolute;
+      left: 112px;
+      top: 66px;
+      width: 1696px;
+      height: 948px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .top-nav {
+      width: 100%;
+      height: 76px;
+      background: #161922;
+      border: 2px solid #2e3646;
+      border-radius: 14px;
+      padding: 0 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand-cluster {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .brand-mark {
+      background: #2b2923;
+      border: 1px solid #6e6657;
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 18px;
+      letter-spacing: 0.04em;
+      padding: 10px 18px;
+      border-radius: 10px;
+    }
+    .brand-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: 0.02em;
+    }
+    .room-badge {
+      background: #182a45;
+      border: 1px solid #4a72a8;
+      color: #b8d4ff;
+      font-size: 15px;
+      font-weight: 800;
+      padding: 6px 14px;
+      border-radius: 8px;
+    }
+    .nav-pills {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #0b0d10;
+      border: 1px solid #2e3646;
+      padding: 6px;
+      border-radius: 10px;
+    }
+    .nav-pill {
+      padding: 8px 16px;
+      border-radius: 7px;
+      font-size: 14px;
+      font-weight: 700;
+      color: #d6d0c5;
+    }
+    .nav-pill.active {
+      background: #d0b986;
+      color: #14110b;
+      font-weight: 800;
+    }
+    .panel {
+      background: #1b1a17;
+      border: 2px solid #3b382f;
+      border-radius: 18px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+    .eyebrow {
+      color: #d0b986;
+      letter-spacing: 0.16em;
+      font-size: 15px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+    .hero-card {
+      width: 100%;
+      height: 848px;
+      padding: 64px 76px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: radial-gradient(circle at 78% 35%, rgba(197, 155, 39, 0.16), rgba(27, 26, 23, 0.98) 62%);
+    }
+    .hero-headline {
+      font-size: 86px;
+      font-weight: 900;
+      line-height: 1.04;
+      letter-spacing: -0.03em;
+      color: #ffffff;
+      max-width: 1240px;
+    }
+    .hero-subcopy {
+      font-size: 28px;
+      font-weight: 500;
+      color: #e5dfd3;
+      max-width: 1060px;
+      line-height: 1.4;
+    }
+    .hero-stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+      padding-top: 28px;
+      border-top: 2px solid #4a463b;
+    }
+    .stat-pillar {
+      background: #11100e;
+      border: 2px solid #575042;
+      border-radius: 14px;
+      padding: 24px 30px;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+    }
+    .stat-num {
+      font-size: 48px;
+      font-weight: 800;
+      color: #d0b986;
+    }
+    .stat-label {
+      font-size: 18px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #e5dfd3;
+    }
+  </style>
+  <div id="root" data-composition-id="scene-hook" data-width="1920" data-height="1080">
+    <div id="hook-shell" class="scene-shell">
+      <header class="top-nav">
+        <div class="brand-cluster">
+          <div class="brand-mark">BUILD &amp; WIN</div>
+          <div class="brand-title">PRIVATE FOOTBALL ROOMS</div>
+          <div class="room-badge mono">ROOM: FC-4092</div>
+        </div>
+        <div class="nav-pills">
+          <div class="nav-pill active">Home</div>
+          <div class="nav-pill">Create room</div>
+          <div class="nav-pill">Join by ID</div>
+          <div class="nav-pill">Players (99)</div>
+        </div>
+      </header>
+
+      <div id="hook-card" class="panel hero-card">
+        <div>
+          <div id="hook-kicker" class="eyebrow">Build your club. Own the moment.</div>
+          <h1 id="hook-title" class="hero-headline" style="margin-top: 18px;">
+            Build your team. Win the room.
+          </h1>
+          <p id="hook-sub" class="hero-subcopy" style="margin-top: 24px;">
+            Create a private room. Compete for the best squad.
+          </p>
+        </div>
+
+        <div class="hero-stats-row">
+          <div id="hook-stat-1" class="stat-pillar">
+            <span class="stat-num mono">99</span>
+            <span class="stat-label">Elite Players</span>
+          </div>
+          <div id="hook-stat-2" class="stat-pillar">
+            <span class="stat-num mono">€300M</span>
+            <span class="stat-label">Starting Budget</span>
+          </div>
+          <div id="hook-stat-3" class="stat-pillar">
+            <span class="stat-num mono">10s</span>
+            <span class="stat-label">Bid Timer</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo(
+      "#hook-shell",
+      { y: 16 },
+      { y: 0, duration: 0.3, ease: "power4.out" },
+      0.0
+    );
+    tl.fromTo(
+      "#hook-title",
+      { opacity: 0, y: 18 },
+      { opacity: 1, y: 0, duration: 0.28, ease: "expo.out" },
+      0.12
+    );
+    tl.fromTo(
+      "#hook-stat-1",
+      { opacity: 0, y: 16 },
+      { opacity: 1, y: 0, duration: 0.24, ease: "power3.out" },
+      0.35
+    );
+    tl.fromTo(
+      "#hook-stat-2",
+      { opacity: 0, y: 16 },
+      { opacity: 1, y: 0, duration: 0.24, ease: "power3.out" },
+      0.48
+    );
+    tl.fromTo(
+      "#hook-stat-3",
+      { opacity: 0, y: 16 },
+      { opacity: 1, y: 0, duration: 0.24, ease: "power3.out" },
+      0.61
+    );
+    tl.to(
+      "#hook-shell",
+      { opacity: 0, scale: 0.98, duration: 0.2, ease: "power3.in" },
+      2.78
+    );
+    window.__timelines = window.__timelines || {};
+    window.__timelines["scene-hook"] = tl;
+  </script>
+</template>
