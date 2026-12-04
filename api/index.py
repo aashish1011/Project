@@ -14,6 +14,7 @@ import secrets
 import json
 import urllib.request
 import urllib.error
+from urllib.parse import parse_qs
 from threading import Lock
 from functools import wraps
 from pathlib import Path
@@ -39,6 +40,23 @@ app = Flask(
     template_folder=str(BASE_DIR / "templates"),
     static_folder=str(BASE_DIR / "static"),
 )
+
+
+class VercelRewritePath:
+    """Restore the public path after Vercel rewrites it to this function."""
+
+    def __init__(self, wrapped_app):
+        self.wrapped_app = wrapped_app
+
+    def __call__(self, environ, start_response):
+        if environ.get("PATH_INFO") == "/api/index.py":
+            original = parse_qs(environ.get("QUERY_STRING", ""), keep_blank_values=True).get("_vercel_path")
+            if original:
+                environ["PATH_INFO"] = "/" + original[0].lstrip("/")
+        return self.wrapped_app(environ, start_response)
+
+
+app.wsgi_app = VercelRewritePath(app.wsgi_app)
 app.config.update(
     SECRET_KEY=SECRET_KEY,
     SESSION_COOKIE_HTTPONLY=True,
