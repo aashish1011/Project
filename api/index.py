@@ -321,7 +321,8 @@ def create_room_api():
         return jsonify({"error": "Invalid room code"}), 400
     if not create_room_record(code, {"snapshot": payload, "members": [1], "revision": 0}):
         return jsonify({"error": "Room code already exists. Create another room."}), 409
-    return jsonify({"snapshot": payload, "ownerId": 1, "memberCount": 1, "revision": 0})
+    return jsonify({"snapshot": payload, "ownerId": 1, "memberCount": 1, "revision": 0,
+                    "serverTimeMs": int(time.time() * 1000)})
 
 
 @app.post("/api/rooms/<code>/join")
@@ -332,6 +333,7 @@ def join_room_api(code: str):
         return jsonify({"error": "Room not found"}), 404
     if status == 409:
         return jsonify({"error": "Room is full"}), 409
+    result["serverTimeMs"] = int(time.time() * 1000)
     return jsonify(result)
 
 
@@ -342,7 +344,7 @@ def get_room_api(code: str):
     if not room:
         return jsonify({"error": "Room not found"}), 404
     return jsonify({"snapshot": room["snapshot"], "memberCount": len(room.get("members", [])),
-                    "revision": room.get("revision", 0)})
+                    "revision": room.get("revision", 0), "serverTimeMs": int(time.time() * 1000)})
 
 
 @app.put("/api/rooms/<code>")
@@ -360,6 +362,7 @@ def update_room_api(code: str):
         return jsonify({"error": "Room not found"}), 404
     if status == 409:
         return jsonify({"error": "Room changed on another device. Try again."}), 409
+    result["serverTimeMs"] = int(time.time() * 1000)
     return jsonify(result)
 
 

@@ -337,6 +337,89 @@
     let roomPendingSaves = 0;
     let roomSaveQueue = Promise.resolve();
     let roomRevision = 0;
+    let teamNameRequired = false;
+    let serverClockOffsetMs = 0;
+    let bestClockRoundTripMs = Infinity;
+
+    function updateServerClock(data, requestStartedAt) {
+      if (!Number.isFinite(data?.serverTimeMs)) return;
+      const receivedAt = Date.now();
+      const roundTrip = receivedAt - requestStartedAt;
+      if (roundTrip < 0 || roundTrip >= bestClockRoundTripMs) return;
+      bestClockRoundTripMs = roundTrip;
+      serverClockOffsetMs = data.serverTimeMs - (requestStartedAt + receivedAt) / 2;
+    }
+
+    function roomNow() {
+      return Date.now() + serverClockOffsetMs;
+    }
+
+    function isDefaultTeamName(name) {
+      return /^(Owner \d+ \(|Player \d+ FC$)/.test(String(name || ''));
+    }
+
+    function showTeamNamePrompt(force = false) {
+      const name = state.owners[state.localOwnerId]?.name || '';
+      if (!force && !isDefaultTeamName(name)) return;
+      teamNameRequired = true;
+      const modal = document.getElementById('team-name-modal');
+      const input = document.getElementById('team-name-input');
+      document.getElementById('team-name-error').classList.add('hidden');
+      input.value = isDefaultTeamName(name) ? '' : name;
+      modal.classList.remove('hidden');
+      input.focus();
+    }
+
+    async function saveTeamName(event) {
+      event.preventDefault();
+      const input = document.getElementById('team-name-input');
+      const errorEl = document.getElementById('team-name-error');
+      const button = document.getElementById('team-name-submit');
+      const name = input.value.trim().replace(/\s+/g, ' ');
+      if (!/^[\p{L}\p{N} ._'-]{2,32}$/u.test(name)) {
+        errorEl.textContent = 'Use 2–32 letters, numbers, spaces, dots, underscores, apostrophes, or hyphens.';
+        errorEl.classList.remove('hidden');
+        return;
+      }
+      button.disabled = true;
+      errorEl.classList.add('hidden');
+      try {
+        // Merge into the latest room revision so a simultaneous join does not
+        // replace another team's name or an auction action.
+        await roomSaveQueue.catch(() => {});
+        for (let attempt = 0; attempt < 3; attempt++) {
+          const startedAt = Date.now();
+          const response = await fetch('/api/rooms/' + encodeURIComponent(state.roomCode), { cache: 'no-store' });
+          const data = await response.json();
+          updateServerClock(data, startedAt);
+          if (!response.ok || !data.snapshot) throw new Error(data.error || 'Could not load the room');
+          const snapshot = data.snapshot;
+          snapshot.owners[state.localOwnerId].name = name;
+          if (snapshot.lineupBuilder?.teamNames) snapshot.lineupBuilder.teamNames[state.localOwnerId] = name;
+          const saveStartedAt = Date.now();
+          const saved = await fetch('/api/rooms/' + encodeURIComponent(state.roomCode), {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json', 'X-Room-Revision': String(data.revision) },
+            body: JSON.stringify(snapshot)
+          });
+          if (saved.status === 409) continue;
+          const result = await saved.json().catch(() => ({}));
+          updateServerClock(result, saveStartedAt);
+          if (!saved.ok) throw new Error(result.error || 'Could not save team name');
+          applyRoomSnapshot(snapshot, state.localOwnerId, data.memberCount, result.revision);
+          teamNameRequired = false;
+          document.getElementById('team-name-modal').classList.add('hidden');
+          notify('Your team is now ' + name + '.');
+          return;
+        }
+        throw new Error('The room changed while saving. Please try again.');
+      } catch (error) {
+        errorEl.textContent = error.message;
+        errorEl.classList.remove('hidden');
+      } finally {
+        button.disabled = false;
+      }
+    }
 
     function rememberRoomSession() {
       if (!state.roomActive || !state.roomCode) return;
@@ -402,6 +485,7 @@
       state.timerStartedAt = parsed.timerStartedAt || 0;
       state.timerPausedAt = parsed.timerPausedAt || 0;
       state.timerPausedMs = parsed.timerPausedMs || 0;
+      if (state.timerRunning) state.timerSeconds = getTimerSecondsRemaining();
       state.auctionStarted = Boolean(parsed.auctionStarted);
       state.auctionComplete = Boolean(parsed.auctionComplete);
       state.owners = parsed.owners;
@@ -428,10 +512,19 @@
       if (!state.roomActive || !state.roomCode || roomPendingSaves) return;
       try {
         const code = state.roomCode;
+        const startedAt = Date.now();
         const response = await fetch('/api/rooms/' + encodeURIComponent(code), { cache: 'no-store' });
         if (!response.ok) return;
         const data = await response.json();
+        updateServerClock(data, startedAt);
         if (!roomPendingSaves && state.roomCode === code && data.snapshot) {
+          if (Number(data.revision) === roomRevision) {
+            if (state.serverMemberCount !== Number(data.memberCount)) {
+              state.serverMemberCount = Number(data.memberCount) || 0;
+              renderLobbyView();
+            }
+            return;
+          }
           applyRoomSnapshot(data.snapshot, null, data.memberCount, data.revision);
         }
       } catch (e) {}
@@ -483,11 +576,13 @@
         rememberRoomSession();
         localStorage.setItem('fc25_room_' + state.roomCode, JSON.stringify(snapshot));
         roomPendingSaves += 1;
+        let saveStartedAt = 0;
         const save = roomSaveQueue.catch(() => {}).then(() => {
           const method = roomServerCreated ? 'PUT' : 'POST';
           const endpoint = method === 'POST'
             ? '/api/rooms'
             : '/api/rooms/' + encodeURIComponent(snapshot.roomCode);
+          saveStartedAt = Date.now();
           return fetch(endpoint, {
             method,
             headers: { 'Content-Type': 'application/json', ...(method === 'PUT' ? { 'X-Room-Revision': String(roomRevision) } : {}) },
@@ -497,6 +592,7 @@
         }).then(async response => {
           const data = await response.json().catch(() => ({}));
           if (!response.ok) throw new Error(data.error || `Room save failed (${response.status})`);
+          updateServerClock(data, saveStartedAt);
           roomServerCreated = true;
           roomRevision = Number(data.revision) || 0;
           if (data.memberCount) state.serverMemberCount = Number(data.memberCount);
@@ -756,6 +852,10 @@
       state.roomActive = false;
       state.lobbyOpen = false;
       state.gameEnded = false;
+      teamNameRequired = false;
+      bestClockRoundTripMs = Infinity;
+      serverClockOffsetMs = 0;
+      document.getElementById('team-name-modal')?.classList.add('hidden');
       state.currentView = 'lobby';
       history.replaceState(null, '', window.location.pathname);
       renderAll();
@@ -839,6 +939,7 @@
       switchView('lobby');
       history.replaceState(null, '', '#' + encodeURIComponent(state.roomCode));
       notify('Room ' + state.roomCode + ' created. Share the code with your friend.');
+      showTeamNamePrompt(true);
     }
 
     function createOrSyncRoom() { createRoom(); }
@@ -876,19 +977,36 @@
         notify('Only the room creator can start the auction.');
         return;
       }
+      if (teamNameRequired) {
+        showTeamNamePrompt(true);
+        return;
+      }
       if (state.auctionStarted) return;
+      let latestOwners = null;
       try {
+        await roomSaveQueue.catch(() => {});
+        const startedAt = Date.now();
         const response = await fetch('/api/rooms/' + encodeURIComponent(state.roomCode), { cache: 'no-store' });
         const data = await response.json().catch(() => ({}));
+        updateServerClock(data, startedAt);
         if (!response.ok) throw new Error(data.error || `Room check failed (${response.status})`);
+        if (Number(data.revision) !== roomRevision && data.snapshot) {
+          applyRoomSnapshot(data.snapshot, state.localOwnerId, data.memberCount, data.revision);
+        }
         state.serverMemberCount = Number(data.memberCount) || 0;
         roomRevision = Number(data.revision) || 0;
+        latestOwners = data.snapshot?.owners;
       } catch (error) {
         notify(`Could not check room: ${error.message}`);
         return;
       }
+      if (state.auctionStarted) return;
       if (state.serverMemberCount < state.roomSize) {
         showRoomStartBlocked();
+        return;
+      }
+      if (Object.values(latestOwners || {}).some(owner => isDefaultTeamName(owner.name))) {
+        notify('Wait for every player to choose a team name before starting.');
         return;
       }
       state.auctionStarted = true;
@@ -911,13 +1029,16 @@
       let parsed = null;
       let ownerId = null;
       let revision = 0;
+      let reconnecting = false;
       try {
         const savedSlot = Number(sessionStorage.getItem('fc25_member_slot_' + codeInput));
-        const reconnecting = savedSlot >= 1 && savedSlot <= 4;
+        reconnecting = savedSlot >= 1 && savedSlot <= 4;
+        const startedAt = Date.now();
         const response = await fetch('/api/rooms/' + encodeURIComponent(codeInput) + (reconnecting ? '' : '/join'), reconnecting
           ? { cache: 'no-store' }
           : { method: 'POST', headers: { 'Content-Type': 'application/json' } });
         const data = await response.json().catch(() => ({}));
+        updateServerClock(data, startedAt);
         if (!response.ok) throw new Error(data.error || `Room join failed (${response.status})`);
         parsed = data.snapshot;
         ownerId = reconnecting ? savedSlot : data.ownerId;
@@ -949,6 +1070,7 @@
             : state.auctionStarted ? 'auction' : 'lobby';
           switchView(state.roomMode === 'lineup' && state.auctionStarted ? 'lineup' : restoredView);
           notify('Synced with Room ' + state.roomCode);
+          showTeamNamePrompt(!reconnecting);
           return;
       }
       notify('Room not found. Check the code and try again.');
@@ -960,8 +1082,15 @@
         renderAll();
         return;
       }
-      if (state.owners[ownerId] && newName.trim()) {
-        state.owners[ownerId].name = newName.trim();
+      const name = newName.trim().replace(/\s+/g, ' ');
+      if (!/^[\p{L}\p{N} ._'-]{2,32}$/u.test(name)) {
+        notify('Team name must be 2–32 letters, numbers, spaces, dots, underscores, apostrophes, or hyphens.');
+        renderLobbyView();
+        return;
+      }
+      if (state.owners[ownerId]) {
+        state.owners[ownerId].name = name;
+        if (state.lineupBuilder?.teamNames) state.lineupBuilder.teamNames[ownerId] = name;
         broadcastRoomState();
         renderAll();
       }
@@ -987,13 +1116,20 @@
     // ============================================================================
     // 10-SECOND COUNTDOWN & BIDDING LOGIC
     // ============================================================================
+    function getTimerSecondsRemaining() {
+      if (!state.timerRunning || !state.timerStartedAt) return state.timerSeconds;
+      const now = state.timerPaused && state.timerPausedAt ? state.timerPausedAt : roomNow();
+      const elapsedMs = Math.max(0, now - state.timerStartedAt - state.timerPausedMs);
+      return Math.max(0, Math.ceil((10000 - elapsedMs) / 1000));
+    }
+
     function startOrReset10sTimer() {
       clearInterval(timerInterval);
       timerInterval = null;
       state.timerSeconds = 10;
       state.timerRunning = true;
       state.timerPaused = false;
-      state.timerStartedAt = Date.now();
+      state.timerStartedAt = roomNow();
       state.timerPausedAt = 0;
       state.timerPausedMs = 0;
       renderTimerBar();
@@ -1004,13 +1140,11 @@
 
     function startTimerLoop() {
       clearInterval(timerInterval);
-      // Check frequently, but only display/play a tick when a whole second has
-      // actually elapsed. This prevents a fast-looking countdown caused by
-      // timer drift while still keeping the two clients in sync.
+      // The shared start timestamp is the clock. Intervals only paint the UI;
+      // delayed callbacks cannot stretch the auction or rewind the display.
       timerInterval = setInterval(() => {
         if (state.timerPaused) return;
-        const elapsedMs = Date.now() - state.timerStartedAt - state.timerPausedMs;
-        const remaining = Math.max(0, 10 - Math.floor(elapsedMs / 1000));
+        const remaining = getTimerSecondsRemaining();
         if (remaining !== state.timerSeconds) {
           state.timerSeconds = remaining;
           if (remaining > 0) playSound('tick');
@@ -1027,7 +1161,7 @@
           broadcastRoomState();
           expireCurrentLot();
         }
-      }, 200);
+      }, 100);
     }
 
     function stopTimer() {
@@ -1046,12 +1180,14 @@
       if (!state.timerRunning || !isRoomHost()) return;
       state.timerPaused = !state.timerPaused;
       if (state.timerPaused) {
-        state.timerPausedAt = Date.now();
+        state.timerPausedAt = roomNow();
       } else if (state.timerPausedAt) {
-        state.timerPausedMs += Date.now() - state.timerPausedAt;
+        state.timerPausedMs += roomNow() - state.timerPausedAt;
         state.timerPausedAt = 0;
       }
       document.getElementById('btn-pause-clock').textContent = state.timerPaused ? 'Resume Timer' : 'Pause Timer';
+      state.timerSeconds = getTimerSecondsRemaining();
+      renderTimerBar();
       broadcastRoomState();
     }
 

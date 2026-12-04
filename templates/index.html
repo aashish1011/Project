@@ -557,6 +557,18 @@
   </aside>
 
   <!-- ROOM START BLOCKED MODAL -->
+  <div id="team-name-modal" class="hidden fixed inset-0 z-[70] bg-black/85 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="team-name-title">
+    <form id="team-name-form" onsubmit="saveTeamName(event)" class="panel max-w-md w-full p-6 space-y-4 border-2 border-[#d0b986]">
+      <div class="eyebrow">Your room identity</div>
+      <h3 id="team-name-title" class="text-xl font-extrabold text-white">Name your team</h3>
+      <p class="text-sm text-gray-300">This name will appear in the room, auction, and on your squad.</p>
+      <label for="team-name-input" class="block text-xs font-bold text-gray-200">Team name</label>
+      <input id="team-name-input" type="text" maxlength="32" autocomplete="off" required placeholder="e.g. Kathmandu FC" class="w-full px-3 py-2.5 bg-[#0b0d10] border border-[#6e6657] rounded-lg text-sm text-white" />
+      <p id="team-name-error" class="hidden text-xs text-red-300" role="alert"></p>
+      <button id="team-name-submit" type="submit" class="w-full px-4 py-2.5 primary-action text-xs font-extrabold rounded-lg">Continue to room</button>
+    </form>
+  </div>
+
   <div id="room-start-blocked-modal" class="hidden fixed inset-0 z-[60] bg-black/85 flex items-center justify-center p-4">
     <div class="panel max-w-md w-full p-6 space-y-4 border-2 border-[#f59e0b] text-center">
       <div class="eyebrow text-[#f59e0b]">Waiting for opponent</div>
