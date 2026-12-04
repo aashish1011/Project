@@ -24,8 +24,9 @@ Security notes:
 - The admin panel uses a server-side Flask session, a hashed password, CSRF token,
   secure cookie flags, login throttling, and basic security headers.
 - Multiplayer room state is synchronized through the Flask room API so separate
-  devices can join the same room. Configure `UPSTASH_REDIS_REST_URL` and
-  `UPSTASH_REDIS_REST_TOKEN` for reliable persistence across serverless workers;
+  devices can join the same room. Configure `REDIS_URL` for a Redis Cloud
+  connection, or `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` for
+  Upstash REST, for reliable persistence across serverless workers;
   local development uses a process-local store by default. Set `ROOM_STORAGE=redis`
   to test the Redis connection locally. For phones on the same Wi-Fi, use the
   computer's LAN IP and port 5000 instead of `127.0.0.1`.

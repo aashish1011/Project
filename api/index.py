@@ -21,6 +21,7 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 from flask import Flask, jsonify, render_template, request, redirect, url_for, session, abort
+import redis
 from werkzeug.security import check_password_hash
 
 
@@ -81,7 +82,11 @@ room_store: dict[str, dict] = {}
 room_store_lock = Lock()
 ROOM_REDIS_URL = os.environ.get("UPSTASH_REDIS_REST_URL") or os.environ.get("KV_REST_API_URL")
 ROOM_REDIS_TOKEN = os.environ.get("UPSTASH_REDIS_REST_TOKEN") or os.environ.get("KV_REST_API_TOKEN")
+ROOM_REDIS_TCP_URL = os.environ.get("REDIS_URL")
 USE_REDIS_ROOMS = bool(os.environ.get("VERCEL")) or os.environ.get("ROOM_STORAGE") == "redis"
+redis_client = redis.Redis.from_url(
+    ROOM_REDIS_TCP_URL, decode_responses=True, socket_connect_timeout=3, socket_timeout=3
+) if ROOM_REDIS_TCP_URL else None
 
 
 def admin_required(view):
@@ -144,6 +149,12 @@ def redis_room_key(code: str) -> str:
 
 
 def redis_command(command: list) -> object | None:
+    if redis_client is not None:
+        try:
+            result = redis_client.execute_command(*command)
+            return "OK" if result is True else result
+        except (redis.exceptions.RedisError, OSError, ValueError) as exc:
+            raise RuntimeError("Room storage is unavailable") from exc
     try:
         req = urllib.request.Request(
             ROOM_REDIS_URL,
@@ -166,7 +177,7 @@ def room_storage_error(error):
 
 
 def check_room_storage() -> None:
-    if USE_REDIS_ROOMS and (not ROOM_REDIS_URL or not ROOM_REDIS_TOKEN):
+    if USE_REDIS_ROOMS and not redis_client and (not ROOM_REDIS_URL or not ROOM_REDIS_TOKEN):
         raise RuntimeError("Shared room storage is not configured")
 
 
